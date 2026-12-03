@@ -1,0 +1,1962 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn tập Công nghệ 7 - Kết nối tri thức (Bài 1 - Bài 8)</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FAF9F5',
+            forest: {
+              50: '#ECFDF5',
+              100: '#D1FAE5',
+              500: '#10B981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065F46',
+              900: '#064E3B',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* 3D Flashcard Flip Styles */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(16, 185, 129, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(16, 185, 129, 0.6);
+    }
+  </style>
+</head>
+<body class="bg-cream text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-emerald-100 dark:border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-3 cursor-pointer" onclick="switchView('dashboard')">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-green-700 text-white flex items-center justify-center shadow-md shadow-emerald-500/20 text-xl">
+          🌱
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-emerald-900 dark:text-emerald-400 leading-tight">
+            Công nghệ 7
+          </h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400 font-medium hidden sm:block">
+            Kết nối tri thức • Ôn tập Bài 1 – Bài 8
+          </p>
+        </div>
+      </div>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-1 bg-emerald-50/80 dark:bg-slate-800/80 p-1.5 rounded-2xl border border-emerald-100 dark:border-slate-700">
+        <button onclick="switchView('dashboard')" data-nav="dashboard" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-1.5">
+          <span>📊</span> Tổng quan
+        </button>
+        <button onclick="switchView('theory')" data-nav="theory" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-1.5">
+          <span>📖</span> Sổ tay
+        </button>
+        <button onclick="switchView('flashcards')" data-nav="flashcards" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-1.5">
+          <span>🗂️</span> Flashcard 3D
+        </button>
+        <button onclick="switchView('practice')" data-nav="practice" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-1.5">
+          <span>🎯</span> Luyện tập
+        </button>
+        <button onclick="switchView('exam')" data-nav="exam" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-1.5">
+          <span>📝</span> Thi thử HKI
+        </button>
+      </nav>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-2">
+        <button id="theme-toggle" onclick="toggleTheme()" title="Chuyển chế độ Sáng/Tối"
+          class="p-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 dark:bg-slate-800 dark:hover:bg-slate-700 text-emerald-700 dark:text-amber-300 border border-emerald-200/70 dark:border-slate-700 transition-colors">
+          <span id="theme-icon" class="text-lg leading-none">🌙</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Bar -->
+    <div class="md:hidden border-t border-emerald-100 dark:border-slate-800 bg-white dark:bg-slate-900 px-2 py-1.5 overflow-x-auto">
+      <div class="flex items-center justify-between gap-1 min-w-max">
+        <button onclick="switchView('dashboard')" data-nav="dashboard" class="nav-btn-mobile px-3 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-1">
+          <span>📊</span> Tổng quan
+        </button>
+        <button onclick="switchView('theory')" data-nav="theory" class="nav-btn-mobile px-3 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-1">
+          <span>📖</span> Sổ tay
+        </button>
+        <button onclick="switchView('flashcards')" data-nav="flashcards" class="nav-btn-mobile px-3 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-1">
+          <span>🗂️</span> Flashcard
+        </button>
+        <button onclick="switchView('practice')" data-nav="practice" class="nav-btn-mobile px-3 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-1">
+          <span>🎯</span> Luyện tập
+        </button>
+        <button onclick="switchView('exam')" data-nav="exam" class="nav-btn-mobile px-3 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-1">
+          <span>📝</span> Thi thử
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- 1. DASHBOARD VIEW -->
+    <section id="view-dashboard" class="view-section space-y-6">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-emerald-600 via-green-600 to-teal-600 text-white p-6 sm:p-8 shadow-lg shadow-emerald-600/20">
+        <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-semibold">
+              🌿 Chương I: Trồng trọt & Chương II: Lâm nghiệp
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+              Chinh phục điểm 10 môn Công nghệ 7
+            </h2>
+            <p class="text-emerald-50 text-sm sm:text-base">
+              Hệ thống hóa kiến thức trọng tâm từ Bài 1 đến Bài 8, ghi nhớ nhanh với 40 Flashcard 3D, thực hành sắp xếp quy trình và thi thử chuẩn cấu trúc Học kì I.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <button onclick="switchView('exam')" class="px-5 py-3 rounded-2xl bg-white text-emerald-700 font-bold text-sm shadow-md hover:bg-emerald-50 transition-all">
+              📝 Thi thử ngay (15 phút)
+            </button>
+            <button onclick="openResetModal()" class="px-4 py-3 rounded-2xl bg-emerald-800/40 hover:bg-emerald-800/60 text-white font-semibold text-sm border border-white/20 transition-all">
+              🔄 Đặt lại tiến độ
+            </button>
+          </div>
+        </div>
+        <!-- Decorative background circles -->
+        <div class="absolute -right-10 -top-10 w-48 h-48 rounded-full bg-white/10 blur-2xl"></div>
+        <div class="absolute -left-10 -bottom-10 w-40 h-40 rounded-full bg-teal-300/20 blur-2xl"></div>
+      </div>
+
+      <!-- Stats Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-emerald-100 dark:border-slate-800 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Tiến độ chung</span>
+            <span class="text-xl">📈</span>
+          </div>
+          <div id="stat-overall" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400">0%</div>
+          <div class="w-full bg-emerald-100 dark:bg-slate-800 h-2 rounded-full mt-3 overflow-hidden">
+            <div id="stat-overall-bar" class="bg-emerald-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-emerald-100 dark:border-slate-800 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Thẻ đã thuộc</span>
+            <span class="text-xl">🗂️</span>
+          </div>
+          <div id="stat-flashcards" class="text-2xl sm:text-3xl font-extrabold text-teal-600 dark:text-teal-400">0 / 40</div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">Flashcard 3D Bài 1–8</p>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-emerald-100 dark:border-slate-800 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Điểm TB Thi thử</span>
+            <span class="text-xl">🏆</span>
+          </div>
+          <div id="stat-exam-avg" class="text-2xl sm:text-3xl font-extrabold text-amber-600 dark:text-amber-400">--</div>
+          <p id="stat-exam-count" class="text-xs text-slate-500 dark:text-slate-400 mt-2">Chưa có bài thi nào</p>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-emerald-100 dark:border-slate-800 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Câu luyện tập đúng</span>
+            <span class="text-xl">✅</span>
+          </div>
+          <div id="stat-quiz-correct" class="text-2xl sm:text-3xl font-extrabold text-green-600 dark:text-green-400">0</div>
+          <p id="stat-quiz-total" class="text-xs text-slate-500 dark:text-slate-400 mt-2">Trên tổng số 0 lượt trả lời</p>
+        </div>
+      </div>
+
+      <!-- Roadmap: 2 Chapters, 8 Lessons -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Chapter I -->
+        <div class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-3xl p-6 border border-emerald-100 dark:border-slate-800 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Chương I</span>
+              <h3 class="text-xl font-extrabold text-slate-900 dark:text-white">🌾 Trồng trọt (Bài 1 – Bài 6)</h3>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300">6 bài học</span>
+          </div>
+          <div id="dashboard-ch1-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+
+        <!-- Chapter II -->
+        <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-emerald-100 dark:border-slate-800 shadow-sm space-y-4 flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400">Chương II</span>
+                <h3 class="text-xl font-extrabold text-slate-900 dark:text-white">🌲 Lâm nghiệp (Bài 7 – 8)</h3>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-teal-100 dark:bg-teal-900/40 text-teal-700 dark:text-teal-300">2 bài học</span>
+            </div>
+            <div id="dashboard-ch2-list" class="space-y-3"></div>
+          </div>
+
+          <!-- Recent Exam History Mini Card -->
+          <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+            <h4 class="text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">🕒 Lịch sử thi thử gần đây</h4>
+            <div id="dashboard-exam-history" class="space-y-2 text-xs text-slate-500 dark:text-slate-400">
+              Chưa có lịch sử thi thử.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. THEORY (SỔ TAY) VIEW -->
+    <section id="view-theory" class="view-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">📖 Sổ tay tóm tắt lý thuyết</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400">Kiến thức trọng tâm bám sát SGK Công nghệ 7 – Kết nối tri thức</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="jumpToFlashcardsFromTheory()" class="px-4 py-2 rounded-xl bg-emerald-100 hover:bg-emerald-200 dark:bg-emerald-900/40 dark:hover:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 text-xs font-bold transition-colors">
+            🗂️ Ôn Flashcard bài này
+          </button>
+          <button onclick="jumpToQuizFromTheory()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors shadow-sm">
+            🎯 Luyện trắc nghiệm bài này
+          </button>
+        </div>
+      </div>
+
+      <!-- Lesson Selector Pills -->
+      <div id="theory-lesson-tabs" class="flex flex-wrap gap-2"></div>
+
+      <!-- Theory Content Container -->
+      <div id="theory-content" class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-emerald-100 dark:border-slate-800 shadow-sm space-y-6"></div>
+    </section>
+
+    <!-- 3. FLASHCARDS 3D VIEW -->
+    <section id="view-flashcards" class="view-section hidden space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">🗂️ Flashcard 3D ghi nhớ nhanh</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400">Nhấn vào thẻ hoặc phím <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-xs font-mono">Space</kbd> để lật • <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-xs font-mono">←</kbd> <kbd class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-xs font-mono">→</kbd> chuyển thẻ</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="fc-filter-lesson" onchange="applyFlashcardFilter()" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-slate-700 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <option value="all">Tất cả 8 bài (40 thẻ)</option>
+            <option value="1">Bài 1: Giới thiệu về trồng trọt</option>
+            <option value="2">Bài 2: Làm đất trồng cây</option>
+            <option value="3">Bài 3: Gieo trồng, chăm sóc, phòng trừ sâu bệnh</option>
+            <option value="4">Bài 4: Thu hoạch sản phẩm trồng trọt</option>
+            <option value="5">Bài 5: Nhân giống vô tính cây trồng</option>
+            <option value="6">Bài 6: Dự án trồng rau an toàn</option>
+            <option value="7">Bài 7: Giới thiệu về rừng</option>
+            <option value="8">Bài 8: Trồng, chăm sóc và bảo vệ rừng</option>
+          </select>
+          <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200 dark:border-slate-700 text-sm font-semibold cursor-pointer select-none">
+            <input type="checkbox" id="fc-filter-unmastered" onchange="applyFlashcardFilter()" class="w-4 h-4 accent-emerald-600 rounded" />
+            <span>Chỉ ôn thẻ chưa thuộc</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Flashcard Stage -->
+      <div id="fc-stage" class="max-w-2xl mx-auto space-y-5">
+        <!-- Progress bar -->
+        <div class="flex items-center justify-between text-sm font-semibold text-slate-600 dark:text-slate-400">
+          <span id="fc-counter">Thẻ 1 / 40</span>
+          <span id="fc-mastered-badge" class="px-2.5 py-0.5 rounded-full text-xs"></span>
+        </div>
+
+        <!-- 3D Card -->
+        <div class="perspective-1000 w-full h-80 sm:h-96 cursor-pointer select-none" onclick="flipFlashcard()">
+          <div id="fc-card-inner" class="relative w-full h-full transition-transform duration-500 transform-style-3d">
+            <!-- Front -->
+            <div class="absolute inset-0 backface-hidden bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-10 border-2 border-emerald-200 dark:border-emerald-800/60 shadow-lg flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span id="fc-front-lesson" class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 text-xs font-bold">Bài 1</span>
+                <span class="text-xs font-semibold text-slate-400">Mặt trước • Câu hỏi</span>
+              </div>
+              <div class="text-center my-auto px-2">
+                <p id="fc-front-text" class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white leading-snug"></p>
+              </div>
+              <div class="text-center text-xs text-emerald-600 dark:text-emerald-400 font-semibold">
+                👆 Chạm để lật xem đáp án
+              </div>
+            </div>
+            <!-- Back -->
+            <div class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-emerald-50 to-teal-50 dark:from-slate-800 dark:to-emerald-950/60 rounded-3xl p-6 sm:p-10 border-2 border-emerald-400 dark:border-emerald-600 shadow-lg flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span id="fc-back-lesson" class="px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-bold">Đáp án</span>
+                <span class="text-xs font-semibold text-emerald-700 dark:text-emerald-300">Mặt sau • Ghi nhớ</span>
+              </div>
+              <div class="text-center my-auto px-2 overflow-y-auto max-h-56">
+                <p id="fc-back-text" class="text-base sm:text-lg font-medium text-slate-800 dark:text-slate-100 leading-relaxed"></p>
+              </div>
+              <div class="text-center text-xs text-slate-500 dark:text-slate-400 font-medium">
+                Đánh giá mức độ ghi nhớ bên dưới 👇
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <button onclick="prevFlashcard()" class="px-4 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 font-semibold text-sm transition-colors">
+            ← Thẻ trước
+          </button>
+
+          <div class="flex items-center gap-2">
+            <button onclick="markFlashcard(false)" class="px-4 py-3 rounded-2xl bg-amber-100 hover:bg-amber-200 dark:bg-amber-900/40 dark:hover:bg-amber-900/60 text-amber-800 dark:text-amber-300 font-bold text-sm transition-colors">
+              🔁 Cần ôn lại
+            </button>
+            <button onclick="markFlashcard(true)" class="px-4 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md shadow-emerald-600/20 transition-colors">
+              ✅ Đã thuộc
+            </button>
+          </div>
+
+          <button onclick="nextFlashcard()" class="px-4 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 font-semibold text-sm transition-colors">
+            Thẻ sau →
+          </button>
+        </div>
+      </div>
+
+      <!-- Empty state when all mastered -->
+      <div id="fc-empty" class="hidden max-w-lg mx-auto text-center bg-white dark:bg-slate-900 rounded-3xl p-8 border border-emerald-100 dark:border-slate-800 shadow-sm space-y-4">
+        <div class="text-5xl">🎉</div>
+        <h3 class="text-xl font-extrabold text-emerald-700 dark:text-emerald-400">Tuyệt vời! Bạn đã thuộc hết thẻ trong mục này!</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400">Hãy bỏ chọn "Chỉ ôn thẻ chưa thuộc" hoặc chọn bài học khác để tiếp tục ôn tập.</p>
+        <button onclick="document.getElementById('fc-filter-unmastered').checked = false; applyFlashcardFilter();" class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-sm">
+          Xem lại tất cả thẻ
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. PRACTICE VIEW -->
+    <section id="view-practice" class="view-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">🎯 Luyện tập đa dạng</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400">Củng cố kiến thức qua 3 hình thức: Trắc nghiệm, Đúng/Sai và Sắp xếp quy trình</p>
+        </div>
+        <!-- Sub-tabs -->
+        <div class="inline-flex p-1 rounded-2xl bg-emerald-100/70 dark:bg-slate-800 border border-emerald-200/60 dark:border-slate-700 self-start">
+          <button onclick="switchPracticeTab('mcq')" data-ptab="mcq" class="ptab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all">Trắc nghiệm (40)</button>
+          <button onclick="switchPracticeTab('tf')" data-ptab="tf" class="ptab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all">Đúng / Sai (16)</button>
+          <button onclick="switchPracticeTab('order')" data-ptab="order" class="ptab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all">Sắp xếp quy trình (3)</button>
+        </div>
+      </div>
+
+      <!-- TAB 1: MCQ -->
+      <div id="practice-tab-mcq" class="space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-emerald-100 dark:border-slate-800">
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase">Phạm vi:</label>
+            <select id="mcq-filter" onchange="initMcqPractice()" class="px-3 py-2 rounded-xl bg-emerald-50 dark:bg-slate-800 border border-emerald-200 dark:border-slate-700 text-sm font-semibold">
+              <option value="all">Tất cả 8 bài (40 câu)</option>
+              <option value="ch1">Chương I: Trồng trọt (Bài 1–6 • 30 câu)</option>
+              <option value="ch2">Chương II: Lâm nghiệp (Bài 7–8 • 10 câu)</option>
+              <option value="1">Bài 1: Giới thiệu về trồng trọt (5 câu)</option>
+              <option value="2">Bài 2: Làm đất trồng cây (5 câu)</option>
+              <option value="3">Bài 3: Gieo trồng, chăm sóc, phòng trừ sâu bệnh (5 câu)</option>
+              <option value="4">Bài 4: Thu hoạch sản phẩm trồng trọt (5 câu)</option>
+              <option value="5">Bài 5: Nhân giống vô tính cây trồng (5 câu)</option>
+              <option value="6">Bài 6: Dự án trồng rau an toàn (5 câu)</option>
+              <option value="7">Bài 7: Giới thiệu về rừng (5 câu)</option>
+              <option value="8">Bài 8: Trồng, chăm sóc và bảo vệ rừng (5 câu)</option>
+            </select>
+          </div>
+          <div class="flex items-center gap-3 text-sm font-bold">
+            <span id="mcq-progress" class="text-slate-600 dark:text-slate-300">Câu 1 / 40</span>
+            <span id="mcq-session-score" class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300">Đúng: 0</span>
+          </div>
+        </div>
+
+        <div id="mcq-card" class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-emerald-100 dark:border-slate-800 shadow-sm space-y-6">
+          <div class="flex items-center justify-between">
+            <span id="mcq-lesson-tag" class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-xs font-bold"></span>
+            <button onclick="initMcqPractice()" class="text-xs font-semibold text-slate-500 hover:text-emerald-600">🔀 Làm lại / Trộn câu</button>
+          </div>
+          <h3 id="mcq-question" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-snug"></h3>
+          <div id="mcq-options" class="grid grid-cols-1 gap-3"></div>
+          <div id="mcq-explanation" class="hidden p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-sm text-slate-700 dark:text-slate-200 leading-relaxed"></div>
+          <div class="flex items-center justify-between pt-2">
+            <button id="mcq-prev-btn" onclick="prevMcq()" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-semibold text-sm">← Câu trước</button>
+            <button id="mcq-next-btn" onclick="nextMcq()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm">Câu tiếp theo →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: TRUE / FALSE -->
+      <div id="practice-tab-tf" class="hidden space-y-4">
+        <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-emerald-100 dark:border-slate-800 flex items-center justify-between">
+          <p class="text-sm font-semibold text-slate-600 dark:text-slate-300">Chọn <strong>Đúng</strong> hoặc <strong>Sai</strong> cho 16 nhận định thực tế bám sát SGK:</p>
+          <button onclick="renderTrueFalse()" class="px-3.5 py-1.5 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-xs font-bold">🔄 Làm lại</button>
+        </div>
+        <div id="tf-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- TAB 3: PROCESS ORDERING -->
+      <div id="practice-tab-order" class="hidden space-y-5">
+        <div class="flex flex-wrap gap-2">
+          <button onclick="selectProcessGame(0)" data-pgame="0" class="pgame-btn px-4 py-2.5 rounded-xl text-sm font-bold border transition-all">1. Giâm cành (Bài 5 • 5 bước)</button>
+          <button onclick="selectProcessGame(1)" data-pgame="1" class="pgame-btn px-4 py-2.5 rounded-xl text-sm font-bold border transition-all">2. Trồng rừng cây con có bầu (Bài 8 • 6 bước)</button>
+          <button onclick="selectProcessGame(2)" data-pgame="2" class="pgame-btn px-4 py-2.5 rounded-xl text-sm font-bold border transition-all">3. Trồng rừng cây con rễ trần (Bài 8 • 5 bước)</button>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-emerald-100 dark:border-slate-800 shadow-sm space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 id="pgame-title" class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white"></h3>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Dùng nút mũi tên ⬆️ ⬇️ để sắp xếp các bước theo đúng trình tự từ Bước 1 đến bước cuối cùng.</p>
+            </div>
+            <button onclick="shuffleCurrentProcess()" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold self-start">🔀 Xáo trộn lại</button>
+          </div>
+
+          <div id="pgame-steps" class="space-y-3"></div>
+
+          <div id="pgame-feedback" class="hidden p-4 rounded-2xl text-sm font-semibold"></div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button onclick="checkProcessOrder()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm">✅ Kiểm tra thứ tự</button>
+            <button onclick="showProcessSolution()" class="px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 font-bold text-sm">💡 Xem đáp án đúng</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. EXAM (THI THỬ HKI) VIEW -->
+    <section id="view-exam" class="view-section hidden space-y-6">
+      <!-- Intro Screen -->
+      <div id="exam-intro" class="max-w-2xl mx-auto bg-white dark:bg-slate-900 rounded-3xl p-8 border border-emerald-100 dark:border-slate-800 shadow-sm text-center space-y-5">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-100 dark:bg-emerald-900/40 text-3xl flex items-center justify-center">📝</div>
+        <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">Đề thi thử Kiểm tra Học kì I – Công nghệ 7</h2>
+        <p class="text-sm text-slate-600 dark:text-slate-400">
+          Hệ thống sẽ tạo ngẫu nhiên <strong>20 câu hỏi</strong> trải đều từ Bài 1 đến Bài 8. Thời gian làm bài là <strong>15 phút</strong>. Sau khi nộp bài, bạn sẽ nhận được điểm số thang 10, thống kê theo từng bài học và lời giải chi tiết.
+        </p>
+        <div class="grid grid-cols-3 gap-3 text-center py-2">
+          <div class="p-3 rounded-2xl bg-emerald-50 dark:bg-slate-800">
+            <div class="text-lg font-extrabold text-emerald-700 dark:text-emerald-400">20 câu</div>
+            <div class="text-xs text-slate-500">Trắc nghiệm</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-emerald-50 dark:bg-slate-800">
+            <div class="text-lg font-extrabold text-emerald-700 dark:text-emerald-400">15 phút</div>
+            <div class="text-xs text-slate-500">Đếm ngược</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-emerald-50 dark:bg-slate-800">
+            <div class="text-lg font-extrabold text-emerald-700 dark:text-emerald-400">Thang 10</div>
+            <div class="text-xs text-slate-500">0.5 đ / câu</div>
+          </div>
+        </div>
+        <button onclick="startExam()" class="px-8 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-base shadow-lg shadow-emerald-600/25 transition-all">
+          🚀 Bắt đầu làm bài
+        </button>
+      </div>
+
+      <!-- Active Exam Screen -->
+      <div id="exam-active" class="hidden grid-cols-1 lg:grid-cols-4 gap-6">
+        <!-- Main Question Area -->
+        <div class="lg:col-span-3 space-y-4">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-emerald-100 dark:border-slate-800 flex items-center justify-between">
+            <span id="exam-q-index" class="font-extrabold text-emerald-700 dark:text-emerald-400">Câu 1 / 20</span>
+            <div class="flex items-center gap-3">
+              <span id="exam-timer" class="px-3.5 py-1.5 rounded-xl bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300 font-mono font-extrabold text-sm">⏱ 15:00</span>
+              <button onclick="confirmSubmitExam()" class="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm">Nộp bài</button>
+            </div>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-emerald-100 dark:border-slate-800 shadow-sm space-y-5">
+            <span id="exam-q-lesson" class="inline-block px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-bold"></span>
+            <h3 id="exam-q-text" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-snug"></h3>
+            <div id="exam-q-options" class="space-y-3"></div>
+            <div class="flex items-center justify-between pt-4 border-t border-slate-100 dark:border-slate-800">
+              <button onclick="examPrev()" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 font-semibold text-sm">← Câu trước</button>
+              <button onclick="examNext()" class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-sm">Câu tiếp →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Question Navigator Sidebar -->
+        <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-emerald-100 dark:border-slate-800 shadow-sm h-fit space-y-4">
+          <h4 class="font-bold text-sm text-slate-700 dark:text-slate-300">Danh sách câu hỏi</h4>
+          <div id="exam-nav-grid" class="grid grid-cols-5 gap-2"></div>
+          <div class="flex items-center justify-between text-xs text-slate-500 pt-2 border-t border-slate-100 dark:border-slate-800">
+            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-600 inline-block"></span> Đã làm</span>
+            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-200 dark:bg-slate-700 inline-block"></span> Chưa làm</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Result Screen -->
+      <div id="exam-result" class="hidden space-y-6">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-emerald-100 dark:border-slate-800 shadow-sm text-center space-y-4">
+          <div id="exam-score-emoji" class="text-5xl">🏆</div>
+          <h3 class="text-2xl font-extrabold text-slate-900 dark:text-white">Kết quả bài thi thử</h3>
+          <div id="exam-final-score" class="text-5xl font-black text-emerald-600 dark:text-emerald-400">0.0 / 10</div>
+          <p id="exam-feedback-msg" class="text-base font-semibold text-slate-600 dark:text-slate-300"></p>
+          <div class="flex justify-center gap-3 pt-2">
+            <button onclick="startExam()" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm">🔄 Làm đề mới</button>
+            <button onclick="switchView('dashboard')" class="px-6 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 font-bold text-sm">📊 Về Tổng quan</button>
+          </div>
+        </div>
+
+        <!-- Per-lesson breakdown -->
+        <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-emerald-100 dark:border-slate-800 shadow-sm space-y-4">
+          <h4 class="font-extrabold text-lg text-slate-900 dark:text-white">📊 Thống kê kết quả theo từng bài học</h4>
+          <div id="exam-lesson-stats" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+        </div>
+
+        <!-- Full Review -->
+        <div class="space-y-4">
+          <h4 class="font-extrabold text-lg text-slate-900 dark:text-white">🔍 Xem lại chi tiết bài làm</h4>
+          <div id="exam-review-list" class="space-y-4"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-emerald-100 dark:border-slate-800 py-5 text-center text-xs text-slate-500 dark:text-slate-400">
+    Ứng dụng ôn tập Công nghệ 7 (Kết nối tri thức với cuộc sống) • Phạm vi Bài 1 – Bài 8
+  </footer>
+
+  <!-- ==================== CUSTOM MODAL ==================== -->
+  <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 border border-emerald-100 dark:border-slate-800 shadow-2xl space-y-4">
+      <h3 id="modal-title" class="text-lg font-extrabold text-slate-900 dark:text-white"></h3>
+      <p id="modal-body" class="text-sm text-slate-600 dark:text-slate-300"></p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-semibold text-sm">Hủy</button>
+        <button id="modal-confirm-btn" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    /* ============================================================
+       1. DATA: 8 LESSONS SUMMARY (SGK Công nghệ 7 - Kết nối tri thức)
+       ============================================================ */
+    const LESSONS = [
+      {
+        id: 1,
+        chapter: 1,
+        icon: "🌾",
+        title: "Bài 1: Giới thiệu về trồng trọt",
+        short: "Vai trò, triển vọng, nhóm cây, phương thức, công nghệ cao & ngành nghề",
+        html: `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-100 dark:border-emerald-900/50 space-y-2">
+              <h4 class="font-extrabold text-emerald-800 dark:text-emerald-300">I. Vai trò & Triển vọng</h4>
+              <p class="text-sm font-semibold">1. Vai trò:</p>
+              <ul class="list-disc list-inside text-sm space-y-1 text-slate-700 dark:text-slate-300">
+                <li>Cung cấp lương thực, thực phẩm (gạo, ngô, rau, củ, quả...).</li>
+                <li>Cung cấp thức ăn cho chăn nuôi.</li>
+                <li>Cung cấp nguyên liệu cho công nghiệp chế biến.</li>
+                <li>Cung cấp nông sản cho xuất khẩu (cà phê, gạo, hạt điều, rau quả...).</li>
+              </ul>
+              <p class="text-sm font-semibold pt-2">2. Triển vọng (Lợi thế của Việt Nam):</p>
+              <ul class="list-disc list-inside text-sm space-y-1 text-slate-700 dark:text-slate-300">
+                <li>Khí hậu nhiệt đới, các mùa rõ rệt; đất trồng và địa hình đa dạng.</li>
+                <li>Truyền thống nông nghiệp lâu đời, nhân dân cần cù, nhiều kinh nghiệm.</li>
+                <li>Chính sách hỗ trợ của Nhà nước & ứng dụng khoa học công nghệ hiện đại.</li>
+              </ul>
+            </div>
+            <div class="p-5 rounded-2xl bg-teal-50/70 dark:bg-teal-950/30 border border-teal-100 dark:border-teal-900/50 space-y-2">
+              <h4 class="font-extrabold text-teal-800 dark:text-teal-300">II. Các nhóm cây trồng phổ biến</h4>
+              <p class="text-sm text-slate-700 dark:text-slate-300">Phân chia theo <strong>mục đích sử dụng</strong>:</p>
+              <div class="flex flex-wrap gap-2 pt-1">
+                ${['Cây lương thực (lúa, ngô)', 'Cây công nghiệp (cà phê, hồ tiêu)', 'Cây ăn quả (cam, vải)', 'Cây rau (súp lơ, su hào)', 'Cây thuốc', 'Cây gia vị', 'Cây hoa (đào, cúc)', 'Cây cảnh', 'Cây lấy gỗ'].map(t => `<span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 text-xs font-semibold border border-teal-200 dark:border-slate-700">${t}</span>`).join('')}
+              </div>
+              <h4 class="font-extrabold text-teal-800 dark:text-teal-300 pt-3">IV. 4 Đặc điểm trồng trọt công nghệ cao</h4>
+              <ul class="list-disc list-inside text-sm space-y-1 text-slate-700 dark:text-slate-300">
+                <li>Ưu tiên giống cây mới năng suất cao, chất lượng tốt, thời gian sinh trưởng ngắn.</li>
+                <li>Đất trồng dần thay bằng giá thể hoặc dung dịch dinh dưỡng.</li>
+                <li>Ứng dụng thiết bị, công nghệ hiện đại (tưới tự động, điều chỉnh nhiệt độ...).</li>
+                <li>Nhân lực trình độ cao, quy trình sản xuất khép kín từ nghiên cứu đến tiêu thụ.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <h4 class="font-extrabold text-slate-900 dark:text-white mb-2">III. 3 Phương thức trồng trọt phổ biến ở Việt Nam</h4>
+            <table class="w-full text-sm text-left border-collapse rounded-2xl overflow-hidden">
+              <thead class="bg-emerald-600 text-white">
+                <tr>
+                  <th class="p-3">Phương thức</th>
+                  <th class="p-3">Ưu điểm</th>
+                  <th class="p-3">Nhược điểm / Ứng dụng</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-emerald-100 dark:divide-slate-800 bg-white dark:bg-slate-900">
+                <tr>
+                  <td class="p-3 font-bold">1. Ngoài tự nhiên</td>
+                  <td class="p-3">Đơn giản, dễ thực hiện, làm trên diện tích lớn.</td>
+                  <td class="p-3">Dễ bị sâu bệnh và thời tiết bất lợi (giá rét, hạn hán, bão lụt).</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-bold">2. Trong nhà có mái che</td>
+                  <td class="p-3">Ít sâu bệnh, năng suất cao, chủ động chăm sóc, trồng được trái vụ, an toàn.</td>
+                  <td class="p-3">Đầu tư lớn, đòi hỏi kĩ thuật cao.</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-bold">3. Trồng trọt kết hợp</td>
+                  <td class="p-3">Gieo hạt/cây con trong nhà có mái che, giai đoạn sau trồng ngoài tự nhiên.</td>
+                  <td class="p-3">Áp dụng cho rau, chè, lúa vụ đông ở miền Bắc giúp cây sinh trưởng tốt.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+              <div class="font-extrabold text-emerald-700 dark:text-emerald-400">👨‍🌾 Kĩ sư trồng trọt</div>
+              <p class="text-xs mt-1 text-slate-600 dark:text-slate-300">Giám sát, quản lí quá trình trồng trọt; nghiên cứu cải tiến và ứng dụng tiến bộ kĩ thuật tăng năng suất, chất lượng.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+              <div class="font-extrabold text-emerald-700 dark:text-emerald-400">🛡️ Kĩ sư bảo vệ thực vật</div>
+              <p class="text-xs mt-1 text-slate-600 dark:text-slate-300">Nghiên cứu và phòng trừ tác nhân gây hại bảo vệ cây trồng, đảm bảo an toàn thực phẩm và môi trường.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+              <div class="font-extrabold text-emerald-700 dark:text-emerald-400">🧬 Kĩ sư chọn giống cây trồng</div>
+              <p class="text-xs mt-1 text-slate-600 dark:text-slate-300">Bảo tồn, phát triển giống hiện có; nghiên cứu chọn tạo giống cây trồng mới (cần cẩn thận, kiên trì, tỉ mỉ).</p>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 2,
+        chapter: 1,
+        icon: "🚜",
+        title: "Bài 2: Làm đất trồng cây",
+        short: "Thành phần đất trồng, 3 công việc làm đất và bón phân lót",
+        html: `
+          <h4 class="font-extrabold text-emerald-800 dark:text-emerald-300">I. 3 Thành phần và vai trò của đất trồng</h4>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50">
+              <div class="font-extrabold text-amber-800 dark:text-amber-300">🪨 Phần rắn</div>
+              <p class="text-sm mt-1 text-slate-700 dark:text-slate-300">Cung cấp chất dinh dưỡng cần thiết cho cây, giúp cây đứng vững.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-sky-50 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-900/50">
+              <div class="font-extrabold text-sky-800 dark:text-sky-300">💧 Phần lỏng</div>
+              <p class="text-sm mt-1 text-slate-700 dark:text-slate-300">Cung cấp nước cho cây, hòa tan các chất dinh dưỡng giúp cây dễ hấp thụ.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900/50">
+              <div class="font-extrabold text-emerald-800 dark:text-emerald-300">💨 Phần khí</div>
+              <p class="text-sm mt-1 text-slate-700 dark:text-slate-300">Cung cấp khí oxygen cho cây; làm đất tơi, xốp và giúp rễ hấp thụ khí oxygen tốt hơn.</p>
+            </div>
+          </div>
+
+          <h4 class="font-extrabold text-emerald-800 dark:text-emerald-300 pt-2">II. Làm đất (Công đoạn đầu tiên của quy trình trồng trọt)</h4>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+              <div class="font-bold text-slate-900 dark:text-white">1. Cày đất</div>
+              <p class="text-sm mt-1 text-slate-600 dark:text-slate-300">Xáo trộn lớp đất mặt ở độ sâu <strong>20 – 30 cm</strong>. Tác dụng: tăng bề dày lớp đất trồng, chôn vùi cỏ dại, làm đất tơi xốp, thoáng khí.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+              <div class="font-bold text-slate-900 dark:text-white">2. Bừa, đập đất</div>
+              <p class="text-sm mt-1 text-slate-600 dark:text-slate-300">Làm nhỏ đất, thu gom cỏ dại trong ruộng, trộn đều phân bón và san phẳng mặt ruộng.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+              <div class="font-bold text-slate-900 dark:text-white">3. Lên luống</div>
+              <p class="text-sm mt-1 text-slate-600 dark:text-slate-300">Giúp dễ chăm sóc, chống ngập úng và tạo tầng đất dày cho cây sinh trưởng, phát triển.</p>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900/50 space-y-1.5">
+            <h4 class="font-extrabold text-emerald-800 dark:text-emerald-300">III. Bón phân lót</h4>
+            <p class="text-sm text-slate-700 dark:text-slate-300">• <strong>Thời điểm & Mục đích:</strong> Bón vào đất <strong>trước khi gieo trồng</strong> để chuẩn bị sẵn "thức ăn" cho cây hấp thụ ngay khi rễ vừa phát triển.</p>
+            <p class="text-sm text-slate-700 dark:text-slate-300">• <strong>Loại phân thường dùng:</strong> Phân hữu cơ hoặc phân lân.</p>
+            <p class="text-sm text-slate-700 dark:text-slate-300">• <strong>Cách bón:</strong> Rắc đều lên mặt ruộng, bón theo hàng hoặc bón theo hốc trồng cây.</p>
+          </div>
+        `
+      },
+      {
+        id: 3,
+        chapter: 1,
+        icon: "🐛",
+        title: "Bài 3: Gieo trồng, chăm sóc và phòng trừ sâu, bệnh",
+        short: "Kĩ thuật gieo trồng, thời vụ, 5 việc chăm sóc, nguyên tắc & biện pháp phòng trừ",
+        html: `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-100 dark:border-emerald-900/50 space-y-2">
+              <h4 class="font-extrabold text-emerald-800 dark:text-emerald-300">I. Kĩ thuật gieo trồng & Thời vụ</h4>
+              <p class="text-sm">• <strong>Hình thức chính:</strong> Gieo bằng hạt và trồng bằng cây con (ngoài ra: củ, đoạn thân).</p>
+              <p class="text-sm">• <strong>Yêu cầu:</strong> Đảm bảo thời vụ, mật độ, khoảng cách và độ nông, sâu.</p>
+              <p class="text-sm">• <strong>Gieo hạt:</strong> Hạt nhỏ gieo mặt đất ẩm rồi phun sương. Hạt to vùi sâu <strong>2 – 3 lần đường kính hạt</strong>, không nén đất quá chặt.</p>
+              <p class="text-sm">• <strong>Thời vụ ở Việt Nam:</strong></p>
+              <ul class="list-disc list-inside text-xs sm:text-sm space-y-0.5 text-slate-700 dark:text-slate-300">
+                <li><strong>Vụ đông xuân:</strong> Tháng 11 – Tháng 4 năm sau.</li>
+                <li><strong>Vụ hè thu:</strong> Tháng 4 – Tháng 7.</li>
+                <li><strong>Vụ mùa:</strong> Tháng 7 – Tháng 11.</li>
+                <li><strong>Vụ đông (miền Bắc):</strong> Tháng 10 – Tháng 12 (ngô, khoai tây, su hào, cải bắp...).</li>
+              </ul>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-teal-50/70 dark:bg-teal-950/30 border border-teal-100 dark:border-teal-900/50 space-y-2">
+              <h4 class="font-extrabold text-teal-800 dark:text-teal-300">II. 5 Công việc chăm sóc cây trồng</h4>
+              <ol class="list-decimal list-inside text-sm space-y-1.5 text-slate-700 dark:text-slate-300">
+                <li><strong>Tỉa, dặm cây:</strong> Tỉa cây yếu/sâu bệnh/mọc dày; dặm cây khỏe vào chỗ chết -> đảm bảo mật độ, khoảng cách.</li>
+                <li><strong>Làm cỏ, vun xới:</strong> Làm cỏ giảm cạnh tranh dinh dưỡng & nơi trú ẩn sâu bệnh; vun xới giúp cây đứng vững, đất tơi xốp.</li>
+                <li><strong>Tưới nước:</strong> Cung cấp đủ nước, tránh cây bị héo/chết.</li>
+                <li><strong>Tiêu nước:</strong> Tránh ngập úng gây thối rễ, lá vàng úa.</li>
+                <li><strong>Bón phân thúc:</strong> Dùng phân hữu cơ hoai mục, phân hóa học. <em>Trước bón cần làm sạch cỏ dại, sau bón cần vun xới vùi phân vào đất.</em></li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/50 space-y-3">
+            <h4 class="font-extrabold text-amber-800 dark:text-amber-300">III. Phòng trừ sâu, bệnh hại cây trồng</h4>
+            <p class="text-sm"><strong>3 Nguyên tắc vàng:</strong> (1) <em>Phòng là chính</em> • (2) <em>Trừ sớm, kịp thời, nhanh chóng, triệt để</em> • (3) <em>Sử dụng tổng hợp các biện pháp</em>.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs sm:text-sm">
+              <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-amber-100 dark:border-slate-700">
+                <div class="font-bold text-emerald-700 dark:text-emerald-400">Canh tác & Giống</div>
+                <p class="mt-1">Vệ sinh đồng ruộng, đúng thời vụ, luân canh, dùng giống chống chịu sâu bệnh.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-amber-100 dark:border-slate-700">
+                <div class="font-bold text-emerald-700 dark:text-emerald-400">Thủ công</div>
+                <p class="mt-1">Bắt sâu, ngắt lá bệnh, bẫy đèn. Đơn giản khi mới phát sinh nhưng tốn công.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-amber-100 dark:border-slate-700">
+                <div class="font-bold text-rose-600 dark:text-rose-400">Hóa học</div>
+                <p class="mt-1">Diệt nhanh nhưng dễ ô nhiễm. <strong>An toàn:</strong> Đúng thuốc/liều, không phun ngược gió hay trời mưa, đảm bảo thời gian cách li, mặc đồ bảo hộ.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-amber-100 dark:border-slate-700">
+                <div class="font-bold text-teal-700 dark:text-teal-400">Sinh học & Kiểm dịch</div>
+                <p class="mt-1">Dùng thiên địch (nấm, ong mắt đỏ, bọ rùa, chim, ếch) không ô nhiễm. Kiểm dịch ngăn lây lan giữa các vùng.</p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 4,
+        chapter: 1,
+        icon: "🧺",
+        title: "Bài 4: Thu hoạch sản phẩm trồng trọt",
+        short: "Mục đích, yêu cầu, 4 phương pháp thu hoạch và 4 phương pháp bảo quản",
+        html: `
+          <div class="p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-100 dark:border-emerald-900/50">
+            <h4 class="font-extrabold text-emerald-800 dark:text-emerald-300">I. Mục đích & Yêu cầu</h4>
+            <p class="text-sm mt-1 text-slate-700 dark:text-slate-300">
+              Thu hoạch là <strong>bước cuối cùng</strong> trong quy trình trồng trọt. Cần đảm bảo: <strong>đúng lúc, nhanh, gọn, cẩn thận</strong>; dùng phương pháp và dụng cụ phù hợp để <strong>tổn thất nhỏ nhất</strong> và <strong>chất lượng tốt nhất</strong>.
+            </p>
+          </div>
+
+          <h4 class="font-extrabold text-slate-900 dark:text-white">II. 4 Phương pháp thu hoạch phổ biến (+ Cơ giới hóa)</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-800/60 border border-emerald-200 dark:border-slate-700">
+              <div class="font-extrabold text-emerald-700 dark:text-emerald-400">✋ Hái</div>
+              <p class="text-sm mt-1">Rau, đỗ, nhãn, chôm chôm...</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-800/60 border border-emerald-200 dark:border-slate-700">
+              <div class="font-extrabold text-emerald-700 dark:text-emerald-400">🥕 Nhổ</div>
+              <p class="text-sm mt-1">Su hào, sắn (khoai mì), lạc (đậu phộng)...</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-800/60 border border-emerald-200 dark:border-slate-700">
+              <div class="font-extrabold text-emerald-700 dark:text-emerald-400">🥔 Đào</div>
+              <p class="text-sm mt-1">Khoai tây, khoai lang...</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-800/60 border border-emerald-200 dark:border-slate-700">
+              <div class="font-extrabold text-emerald-700 dark:text-emerald-400">✂️ Cắt</div>
+              <p class="text-sm mt-1">Lúa, hoa, bắp cải...</p>
+            </div>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-300">🚜 <strong>Máy thu hoạch:</strong> Máy gặt lúa, máy thu hoạch ngô, mía, cà chua... giúp tiết kiệm thời gian và sức lao động.</p>
+
+          <div class="p-5 rounded-2xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-900/50">
+            <h4 class="font-extrabold text-sky-800 dark:text-sky-300">III. 4 Phương pháp bảo quản nông sản</h4>
+            <div class="flex flex-wrap gap-2 mt-2">
+              <span class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 text-sm font-semibold border border-sky-200 dark:border-slate-700">🏠 Bảo quản thường trong kho</span>
+              <span class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 text-sm font-semibold border border-sky-200 dark:border-slate-700">❄️ Bảo quản lạnh</span>
+              <span class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 text-sm font-semibold border border-sky-200 dark:border-slate-700">🔒 Bảo quản kín</span>
+              <span class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 text-sm font-semibold border border-sky-200 dark:border-slate-700">💨 Bảo quản hút chân không</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 5,
+        chapter: 1,
+        icon: "✂️",
+        title: "Bài 5: Nhân giống vô tính cây trồng",
+        short: "Khái niệm, các phương pháp (giâm, ghép, chiết, nuôi cấy mô) & 5 bước giâm cành",
+        html: `
+          <div class="p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-100 dark:border-emerald-900/50 space-y-2">
+            <h4 class="font-extrabold text-emerald-800 dark:text-emerald-300">I. Khái niệm & Các phương pháp</h4>
+            <p class="text-sm text-slate-700 dark:text-slate-300">
+              <strong>Nhân giống vô tính</strong> là tạo cây giống trực tiếp từ các <strong>bộ phận sinh dưỡng (lá, thân, rễ)</strong> của cây mẹ. Cây con mang <strong>đặc điểm giống cây mẹ</strong>. Thường áp dụng cho cây ăn quả, cây hoa, cây cảnh.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 text-xs sm:text-sm">
+              <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-emerald-100 dark:border-slate-700">
+                <strong>1. Giâm cành:</strong> Cắt đoạn cành bánh tẻ, nhúng thuốc kích rễ, cắm xuống đất/cát ẩm.
+              </div>
+              <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-emerald-100 dark:border-slate-700">
+                <strong>2. Ghép:</strong> Dùng mắt/chồi/cành ghép gắn vào gốc ghép rồi bó lại.
+              </div>
+              <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-emerald-100 dark:border-slate-700">
+                <strong>3. Chiết cành:</strong> Tách vỏ cành trên cây mẹ, bó đất + thuốc kích rễ, bọc nylon; ra rễ mới cắt đem trồng.
+              </div>
+              <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-emerald-100 dark:border-slate-700">
+                <strong>4. Nuôi cấy mô tế bào:</strong> Hiện đại, trong phòng thí nghiệm; tạo lượng lớn cây đồng đều, sạch bệnh (hoa lan, hoa cúc, chuối).
+              </div>
+            </div>
+          </div>
+
+          <h4 class="font-extrabold text-slate-900 dark:text-white">II. Quy trình 5 bước Giâm cành</h4>
+          <div class="space-y-2.5">
+            ${[
+              ['Bước 1: Chọn cành giâm', 'Chọn cành bánh tẻ (không quá non hay quá già), khỏe mạnh, không sâu bệnh.'],
+              ['Bước 2: Cắt cành giâm', 'Dùng dao cắt vát thành đoạn 10 – 15 cm, có 2 – 4 lá, cắt bớt phiến lá để giảm thoát hơi nước.'],
+              ['Bước 3: Xử lí cành giâm', 'Nhúng gốc cành giâm sâu 1 – 2 cm vào dung dịch thuốc kích thích ra rễ trong 5 – 10 giây.'],
+              ['Bước 4: Cắm cành giâm', 'Cắm hơi chếch vào khay/luống đất ẩm, sâu 3 – 5 cm, khoảng cách 5×5 cm hoặc 10×10 cm.'],
+              ['Bước 5: Chăm sóc cành giâm', 'Tưới nước giữ ẩm. Sau 10 – 15 ngày, rễ ra nhiều, dài và chuyển từ màu trắng sang màu vàng thì chuyển ra vườn ươm.']
+            ].map((s, i) => `
+              <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <span class="w-7 h-7 rounded-full bg-emerald-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${i+1}</span>
+                <div>
+                  <div class="font-bold text-sm text-slate-900 dark:text-white">${s[0]}</div>
+                  <div class="text-sm text-slate-600 dark:text-slate-300">${s[1]}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `
+      },
+      {
+        id: 6,
+        chapter: 1,
+        icon: "🥬",
+        title: "Bài 6: Dự án trồng rau an toàn",
+        short: "Lập kế hoạch, tính chi phí, chuẩn bị nguyên vật liệu và 4 bước trồng rau trong thùng xốp",
+        html: `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-100 dark:border-emerald-900/50 space-y-2">
+              <h4 class="font-extrabold text-emerald-800 dark:text-emerald-300">I. Lập kế hoạch & Chuẩn bị</h4>
+              <ul class="list-disc list-inside text-sm space-y-1.5 text-slate-700 dark:text-slate-300">
+                <li><strong>Lập kế hoạch & tính chi phí:</strong> Thu thập thông tin, chọn loại rau phù hợp; khuyến khích <strong>tận dụng thùng xốp cũ</strong> để tiết kiệm và bảo vệ môi trường.</li>
+                <li><strong>Thùng xốp:</strong> Cần <strong>đục các lỗ ở bên thành (sát mặt trong của đáy thùng)</strong> để thoát nước.</li>
+                <li><strong>Đất trồng:</strong> Đất sạch tự nhiên hoặc đất hữu cơ (thành phần chính là <strong>xơ dừa, vỏ trấu</strong>).</li>
+                <li><strong>Phân bón:</strong> Tốt nhất nên dùng <strong>phân vi sinh</strong>.</li>
+              </ul>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-teal-50/70 dark:bg-teal-950/30 border border-teal-100 dark:border-teal-900/50 space-y-2">
+              <h4 class="font-extrabold text-teal-800 dark:text-teal-300">II. 4 Bước trồng, chăm sóc & thu hoạch</h4>
+              <ol class="list-decimal list-inside text-sm space-y-1.5 text-slate-700 dark:text-slate-300">
+                <li><strong>Chuẩn bị đất:</strong> Cho đất vào chậu/thùng xốp <strong>cách miệng 5 – 7 cm</strong>.</li>
+                <li><strong>Gieo hạt / Trồng cây con:</strong> Tạo lỗ nhỏ, đặt hạt/cây, lấp đất nén nhẹ, tưới nước; đảm bảo mật độ & độ nông sâu.</li>
+                <li><strong>Chăm sóc:</strong> Tưới nước hằng ngày vào <strong>sáng sớm hoặc chiều mát</strong>; bón phân định kì; kiểm tra sâu bệnh hằng ngày.</li>
+                <li><strong>Thu hoạch:</strong> Thu 1 lần hoặc nhiều lần bằng tay/dao/kéo, <strong>tránh làm rau bị giập nát</strong>.</li>
+              </ol>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 7,
+        chapter: 2,
+        icon: "🌳",
+        title: "Bài 7: Giới thiệu về rừng",
+        short: "Hệ sinh thái rừng, vai trò của rừng và phân biệt 3 loại rừng phổ biến ở Việt Nam",
+        html: `
+          <div class="p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-100 dark:border-emerald-900/50 space-y-2">
+            <h4 class="font-extrabold text-emerald-800 dark:text-emerald-300">I. Khái niệm & Vai trò của rừng</h4>
+            <p class="text-sm text-slate-700 dark:text-slate-300">
+              • <strong>Rừng</strong> là một hệ sinh thái gồm: hệ thực vật rừng, động vật rừng, vi sinh vật rừng, đất rừng và các yếu tố môi trường khác, trong đó <strong>hệ thực vật là thành phần chính</strong>.
+            </p>
+            <p class="text-sm text-slate-700 dark:text-slate-300">
+              • <strong>Vai trò:</strong> Cung cấp gỗ, điều hòa không khí & nguồn nước, chống biến đổi khí hậu, nơi cư trú sinh vật và lưu trữ nguồn gene quý hiếm, chắn gió bão, chống xói mòn đất, bảo vệ di tích lịch sử, phục vụ du lịch & nghiên cứu.
+            </p>
+          </div>
+
+          <h4 class="font-extrabold text-slate-900 dark:text-white">II. Phân biệt 3 loại rừng phổ biến ở Việt Nam (theo mục đích sử dụng)</h4>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-800/60 border-2 border-emerald-200 dark:border-emerald-900/60 space-y-2">
+              <div class="font-extrabold text-emerald-700 dark:text-emerald-400">🛡️ 1. Rừng phòng hộ</div>
+              <p class="text-sm text-slate-600 dark:text-slate-300">Bảo vệ nguồn nước, đất, chống xói mòn, chống sa mạc hóa, hạn chế thiên tai, điều hòa khí hậu.</p>
+              <p class="text-xs font-semibold text-slate-700 dark:text-slate-200"><strong>4 loại:</strong> Đầu nguồn; chắn gió chắn cát bay; chắn sóng lấn biển; bảo vệ môi trường.</p>
+              <p class="text-xs text-emerald-700 dark:text-emerald-300"><em>VD: Rừng ngập mặn Giao Thủy (Ninh Bình), rừng chắn cát ven biển.</em></p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-800/60 border-2 border-amber-200 dark:border-amber-900/60 space-y-2">
+              <div class="font-extrabold text-amber-700 dark:text-amber-400">🪵 2. Rừng sản xuất</div>
+              <p class="text-sm text-slate-600 dark:text-slate-300">Chủ yếu để sản xuất, kinh doanh gỗ và lâm sản ngoài gỗ; đồng thời có vai trò phòng hộ và bảo vệ môi trường.</p>
+              <p class="text-xs text-amber-700 dark:text-amber-300"><em>VD: Rừng bạch đàn, rừng keo.</em></p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-800/60 border-2 border-teal-200 dark:border-teal-900/60 space-y-2">
+              <div class="font-extrabold text-teal-700 dark:text-teal-400">🏞️ 3. Rừng đặc dụng</div>
+              <p class="text-sm text-slate-600 dark:text-slate-300">Bảo tồn thiên nhiên, nguồn gene sinh vật; bảo vệ di tích lịch sử, danh lam thắng cảnh; phục vụ nghỉ ngơi, du lịch, nghiên cứu.</p>
+              <p class="text-xs font-semibold text-slate-700 dark:text-slate-200"><strong>3 dạng:</strong> Vườn Quốc gia; Khu bảo tồn thiên nhiên; Rừng văn hóa – lịch sử.</p>
+              <p class="text-xs text-teal-700 dark:text-teal-300"><em>VD: Khu bảo tồn thiên nhiên Mường La (Sơn La), VQG U Minh Thượng (An Giang).</em></p>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 8,
+        chapter: 2,
+        icon: "🌲",
+        title: "Bài 8: Trồng, chăm sóc và bảo vệ rừng",
+        short: "Thời vụ trồng rừng, quy trình trồng cây có bầu & rễ trần, chăm sóc và bảo vệ rừng",
+        html: `
+          <div class="p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-100 dark:border-emerald-900/50 text-sm">
+            <strong>📅 Thời vụ trồng rừng:</strong> Thời tiết ấm, độ ẩm vừa phải, đủ nước tưới. <strong>Miền Bắc:</strong> mùa xuân và mùa thu. <strong>Miền Trung & Miền Nam:</strong> mùa mưa.
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-800/60 border border-emerald-200 dark:border-slate-700 space-y-2">
+              <h4 class="font-extrabold text-emerald-700 dark:text-emerald-400">🌱 Trồng bằng cây con có bầu (6 bước)</h4>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Bộ rễ được bảo vệ khi vận chuyển -> tỉ lệ sống cao, giảm thời gian chăm sóc.</p>
+              <ol class="list-decimal list-inside text-sm space-y-1 text-slate-700 dark:text-slate-300">
+                <li>Tạo lỗ trong hố đất có chiều sâu lớn hơn chiều cao bầu.</li>
+                <li>Rạch bỏ vỏ bầu.</li>
+                <li>Đặt bầu vào lỗ trong hố.</li>
+                <li>Lấp và nén đất lần 1.</li>
+                <li>Lấp và nén đất lần 2.</li>
+                <li>Vun gốc.</li>
+              </ol>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-800/60 border border-teal-200 dark:border-slate-700 space-y-2">
+              <h4 class="font-extrabold text-teal-700 dark:text-teal-400">🌿 Trồng bằng cây con rễ trần (5 bước)</h4>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Tiết kiệm chi phí; chỉ phù hợp cây rễ phục hồi nhanh (tràm, đước, tre...).</p>
+              <ol class="list-decimal list-inside text-sm space-y-1 text-slate-700 dark:text-slate-300">
+                <li>Đào hố trồng cây.</li>
+                <li>Đặt cây vào hố.</li>
+                <li>Lấp đất kín gốc cây.</li>
+                <li>Nén đất.</li>
+                <li>Vun gốc.</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-5 rounded-2xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/50 space-y-2">
+              <h4 class="font-extrabold text-amber-800 dark:text-amber-300">🛠️ Chăm sóc cây rừng (1 – 2 lần/năm)</h4>
+              <ul class="list-disc list-inside text-sm space-y-1 text-slate-700 dark:text-slate-300">
+                <li>Làm hàng rào bảo vệ cây (tránh động vật gây hại).</li>
+                <li>Phát quang và làm sạch cỏ dại (tránh cạnh tranh ánh sáng, thức ăn).</li>
+                <li>Tỉa và dặm cây (đảm bảo mật độ phù hợp).</li>
+                <li>Xới đất và vun gốc (đất tơi xốp, rễ phát triển tốt).</li>
+                <li>Bón phân cho cây (bổ sung chất dinh dưỡng).</li>
+              </ul>
+            </div>
+            <div class="p-5 rounded-2xl bg-rose-50/60 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-900/50 space-y-2">
+              <h4 class="font-extrabold text-rose-800 dark:text-rose-300">🔥 Bảo vệ rừng & Môi trường sinh thái</h4>
+              <p class="text-sm"><strong>Nguyên nhân suy giảm:</strong> Cháy rừng, đốt nương làm rẫy, chặt phá bừa bãi, khai thác không đúng cách.</p>
+              <p class="text-sm"><strong>Nên làm:</strong> Trồng rừng đầu nguồn, chăm sóc rừng, phòng chống cháy rừng, tuần tra, tuyên truyền, gieo trồng bổ sung tái sinh rừng.</p>
+              <p class="text-sm"><strong>Không nên:</strong> Đốt rừng làm nương rẫy, chăn thả đại gia súc quá mức trong rừng, khai thác gỗ xuất khẩu bừa bãi.</p>
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    /* ============================================================
+       2. DATA: 40 FLASHCARDS (5 per lesson, Bài 1 - Bài 8)
+       ============================================================ */
+    const FLASHCARDS = [
+      // Bài 1
+      { id: 1, lesson: 1, front: "Trồng trọt có những vai trò chính nào đối với đời sống và nền kinh tế?", back: "1) Cung cấp lương thực, thực phẩm cho con người; 2) Cung cấp thức ăn cho chăn nuôi; 3) Cung cấp nguyên liệu cho công nghiệp chế biến; 4) Cung cấp nông sản xuất khẩu." },
+      { id: 2, lesson: 1, front: "Việt Nam có những lợi thế tự nhiên nào để phát triển trồng trọt?", back: "Nằm trong vùng khí hậu nhiệt đới có các mùa rõ rệt; phần lớn diện tích là đất trồng với địa hình đa dạng (đồng bằng, trung du, miền núi, cao nguyên, ven biển)." },
+      { id: 3, lesson: 1, front: "Kể tên 3 phương thức trồng trọt phổ biến ở Việt Nam?", back: "1) Trồng trọt ngoài tự nhiên; 2) Trồng trọt trong nhà có mái che; 3) Trồng trọt kết hợp." },
+      { id: 4, lesson: 1, front: "Nêu 4 đặc điểm cơ bản của trồng trọt công nghệ cao?", back: "1) Ưu tiên giống mới năng suất cao, ngắn ngày; 2) Thay đất bằng giá thể/dung dịch dinh dưỡng; 3) Ứng dụng thiết bị, công nghệ hiện đại; 4) Nhân lực trình độ cao, quy trình khép kín." },
+      { id: 5, lesson: 1, front: "Nhiệm vụ của Kĩ sư bảo vệ thực vật là gì?", back: "Nghiên cứu và phòng trừ các tác nhân gây hại để bảo vệ cây trồng, đảm bảo an toàn thực phẩm, giữ gìn đa dạng sinh học và bảo vệ môi trường." },
+      // Bài 2
+      { id: 6, lesson: 2, front: "Đất trồng gồm mấy thành phần? Kể tên.", back: "Gồm 3 thành phần: Phần rắn, Phần lỏng và Phần khí." },
+      { id: 7, lesson: 2, front: "Vai trò của phần rắn, phần lỏng và phần khí trong đất trồng?", back: "Phần rắn: cung cấp dinh dưỡng, giúp cây đứng vững. Phần lỏng: cung cấp nước, hòa tan dinh dưỡng. Phần khí: cung cấp khí oxygen, làm đất tơi xốp." },
+      { id: 8, lesson: 2, front: "Cày đất được thực hiện ở độ sâu bao nhiêu và có tác dụng gì?", back: "Làm xáo trộn lớp đất mặt ở độ sâu 20 – 30 cm. Tác dụng: tăng bề dày lớp đất trồng, chôn vùi cỏ dại, làm đất tơi xốp và thoáng khí." },
+      { id: 9, lesson: 2, front: "Tác dụng của việc lên luống trong làm đất trồng cây?", back: "Giúp dễ chăm sóc, chống ngập úng và tạo tầng đất dày cho cây sinh trưởng, phát triển." },
+      { id: 10, lesson: 2, front: "Bón phân lót được thực hiện khi nào và thường dùng loại phân gì?", back: "Bón vào đất trước khi gieo trồng để chuẩn bị sẵn thức ăn cho cây. Thường dùng phân hữu cơ hoặc phân lân (rắc đều mặt ruộng, theo hàng hoặc theo hốc)." },
+      // Bài 3
+      { id: 11, lesson: 3, front: "Khi gieo trồng cần đảm bảo những yêu cầu kĩ thuật nào?", back: "Đảm bảo 4 yêu cầu: Thời vụ, mật độ, khoảng cách và độ nông, sâu phù hợp." },
+      { id: 12, lesson: 3, front: "Đối với hạt giống to, cần vùi hạt xuống đất sâu bao nhiêu?", back: "Vùi sâu từ 2 đến 3 lần đường kính của hạt, sau đó lấp đất lại và không nén đất quá chặt." },
+      { id: 13, lesson: 3, front: "Kể tên các vụ gieo trồng chính ở nước ta?", back: "3 vụ chính: Đông xuân (T11–T4), Hè thu (T4–T7), Vụ mùa (T7–T11). Các tỉnh miền Bắc có thêm Vụ đông (T10–T12)." },
+      { id: 14, lesson: 3, front: "Nêu 3 nguyên tắc phòng trừ sâu, bệnh hại cây trồng?", back: "1) Phòng là chính; 2) Trừ sớm, kịp thời, nhanh chóng và triệt để; 3) Sử dụng tổng hợp các biện pháp phòng trừ." },
+      { id: 15, lesson: 3, front: "Biện pháp sinh học phòng trừ sâu bệnh sử dụng những gì?", back: "Sử dụng các sinh vật có ích (nấm, ong mắt đỏ, bọ rùa, chim, ếch...) và các chế phẩm sinh học. Ưu điểm: hiệu quả cao, không gây ô nhiễm môi trường." },
+      // Bài 4
+      { id: 16, lesson: 4, front: "Yêu cầu của việc thu hoạch sản phẩm trồng trọt là gì?", back: "Thu hoạch đúng lúc, nhanh, gọn, cẩn thận; dùng phương pháp và dụng cụ phù hợp để đảm bảo tổn thất nhỏ nhất và chất lượng tốt nhất." },
+      { id: 17, lesson: 4, front: "Phương pháp Hái và Nhổ thường áp dụng cho những loại cây nào?", back: "Hái: rau, đỗ, nhãn, chôm chôm... Nhổ: su hào, sắn (khoai mì), lạc (đậu phộng)..." },
+      { id: 18, lesson: 4, front: "Phương pháp Đào và Cắt thường áp dụng cho những loại cây nào?", back: "Đào: khoai tây, khoai lang... Cắt: lúa, hoa, bắp cải..." },
+      { id: 19, lesson: 4, front: "Kể tên 4 phương pháp bảo quản sản phẩm trồng trọt phổ biến?", back: "1) Bảo quản thường trong kho; 2) Bảo quản lạnh; 3) Bảo quản kín; 4) Bảo quản bằng hút chân không." },
+      { id: 20, lesson: 4, front: "Áp dụng máy thu hoạch trong nông nghiệp mang lại lợi ích gì?", back: "Giúp nâng cao hiệu quả thu hoạch, tiết kiệm thời gian và giải phóng sức lao động." },
+      // Bài 5
+      { id: 21, lesson: 5, front: "Nhân giống vô tính cây trồng là gì? Cây con có đặc điểm gì?", back: "Là tạo cây giống trực tiếp từ các bộ phận sinh dưỡng (lá, thân, rễ) của cây mẹ. Cây con mang các đặc điểm giống với cây mẹ." },
+      { id: 22, lesson: 5, front: "Kể tên các phương pháp nhân giống vô tính cây trồng?", back: "Giâm cành, Ghép, Chiết cành và phương pháp hiện đại Nuôi cấy mô tế bào." },
+      { id: 23, lesson: 5, front: "Tiêu chuẩn chọn và cắt cành giâm trong phương pháp giâm cành?", back: "Chọn cành bánh tẻ (không quá non/già), khỏe mạnh, không sâu bệnh. Cắt vát dài 10 – 15 cm, có 2 – 4 lá, cắt bớt phiến lá." },
+      { id: 24, lesson: 5, front: "Khi xử lí và cắm cành giâm cần chú ý thông số nào?", back: "Nhúng gốc sâu 1 – 2 cm vào thuốc kích rễ trong 5 – 10 giây. Cắm hơi chếch vào đất ẩm sâu 3 – 5 cm, khoảng cách 5×5 cm hoặc 10×10 cm." },
+      { id: 25, lesson: 5, front: "Khi nào có thể chuyển cành giâm ra vườn ươm?", back: "Sau 10 – 15 ngày, kiểm tra thấy cành giâm ra rễ nhiều, rễ dài và chuyển từ màu trắng sang màu vàng." },
+      // Bài 6
+      { id: 26, lesson: 6, front: "Khi dùng thùng xốp trồng rau an toàn cần xử lí thùng như thế nào?", back: "Vệ sinh sạch sẽ, không mầm bệnh và đục các lỗ ở bên thành (sát mặt trong của đáy thùng) để thoát nước." },
+      { id: 27, lesson: 6, front: "Đất trồng rau hữu cơ có thành phần chính là gì? Nên dùng phân gì?", back: "Đất hữu cơ có thành phần chính là xơ dừa, vỏ trấu. Phân bón tốt nhất nên dùng là các loại phân vi sinh." },
+      { id: 28, lesson: 6, front: "Bước 1 trồng rau trong thùng xốp, cho đất cách miệng thùng bao nhiêu cm?", back: "Cho đất trồng vào chậu hoặc thùng xốp cách miệng khoảng 5 – 7 cm." },
+      { id: 29, lesson: 6, front: "Nên tưới nước cho rau an toàn vào thời điểm nào trong ngày?", back: "Tưới hằng ngày vào sáng sớm hoặc chiều mát (tưới thường xuyên hơn vào những ngày nắng nóng)." },
+      { id: 30, lesson: 6, front: "Vì sao khuyến khích tận dụng thùng xốp đã qua sử dụng để trồng rau?", back: "Giúp giảm chi phí thực hiện dự án và góp phần bảo vệ môi trường." },
+      // Bài 7
+      { id: 31, lesson: 7, front: "Rừng là gì? Thành phần nào là thành phần chính của rừng?", back: "Rừng là một hệ sinh thái gồm hệ thực vật, động vật, vi sinh vật, đất rừng và các yếu tố môi trường khác; trong đó hệ thực vật là thành phần chính." },
+      { id: 32, lesson: 7, front: "Dựa vào mục đích sử dụng, rừng ở Việt Nam được chia thành mấy loại?", back: "3 loại: Rừng phòng hộ, Rừng sản xuất và Rừng đặc dụng." },
+      { id: 33, lesson: 7, front: "Rừng phòng hộ được phân thành 4 loại nào?", back: "1) Rừng phòng hộ đầu nguồn; 2) Chắn gió, chắn cát bay; 3) Chắn sóng, lấn biển; 4) Bảo vệ môi trường." },
+      { id: 34, lesson: 7, front: "Rừng đặc dụng có 3 dạng chủ yếu nào? Cho ví dụ.", back: "Vườn Quốc gia (VQG U Minh Thượng), Khu bảo tồn thiên nhiên (Mường La – Sơn La), Rừng văn hóa – lịch sử." },
+      { id: 35, lesson: 7, front: "Rừng sản xuất có mục đích sử dụng chủ yếu là gì? Cho ví dụ.", back: "Sản xuất, kinh doanh gỗ và lâm sản ngoài gỗ (ngoài ra còn phòng hộ và bảo vệ môi trường). VD: rừng bạch đàn, rừng keo." },
+      // Bài 8
+      { id: 36, lesson: 8, front: "Thời vụ trồng rừng chính ở miền Bắc, miền Trung và miền Nam là khi nào?", back: "Miền Bắc: mùa xuân và mùa thu. Miền Trung và miền Nam: mùa mưa." },
+      { id: 37, lesson: 8, front: "Ưu điểm của trồng rừng bằng cây con có bầu là gì?", back: "Cây có đầy đủ lá, thân, rễ, sức đề kháng cao, giảm chăm sóc; bộ rễ được bầu bảo vệ khi vận chuyển nên tỉ lệ sống cao." },
+      { id: 38, lesson: 8, front: "Trồng rừng bằng cây con rễ trần phù hợp với những loài cây nào?", back: "Chỉ phù hợp với các loài cây có bộ rễ phát triển, phục hồi nhanh như tràm, đước, tre..." },
+      { id: 39, lesson: 8, front: "Kể tên 5 công việc chăm sóc cây rừng (định kì 1 – 2 lần/năm)?", back: "1) Làm hàng rào bảo vệ cây; 2) Phát quang, làm sạch cỏ dại; 3) Tỉa và dặm cây; 4) Xới đất và vun gốc; 5) Bón phân cho cây." },
+      { id: 40, lesson: 8, front: "Nêu các nguyên nhân chính làm suy giảm diện tích rừng?", back: "Cháy rừng, đốt nương làm rẫy, chặt phá rừng bừa bãi, khai thác rừng không đúng cách..." }
+    ];
+
+    /* ============================================================
+       3. DATA: 40 MCQ QUESTIONS (5 per lesson, Bài 1 - Bài 8)
+       ============================================================ */
+    const QUIZ_QUESTIONS = [
+      // Bài 1
+      { id: 1, lesson: 1, q: "Vai trò nào sau đây KHÔNG phải là vai trò trực tiếp của trồng trọt?", opts: ["Cung cấp lương thực, thực phẩm cho con người", "Cung cấp thức ăn cho chăn nuôi", "Cung cấp nguyên liệu cho công nghiệp chế biến", "Cung cấp điện năng cho sinh hoạt"], ans: 3, exp: "Trồng trọt cung cấp lương thực thực phẩm, thức ăn chăn nuôi, nguyên liệu chế biến và nông sản xuất khẩu; không trực tiếp cung cấp điện năng." },
+      { id: 2, lesson: 1, q: "Cây cà phê và cây hồ tiêu thuộc nhóm cây trồng nào theo mục đích sử dụng?", opts: ["Cây lương thực", "Cây công nghiệp", "Cây ăn quả", "Cây rau"], ans: 1, exp: "Cà phê, hồ tiêu là các loại cây công nghiệp có giá trị xuất khẩu cao ở Việt Nam." },
+      { id: 3, lesson: 1, q: "Nhược điểm chính của phương thức trồng trọt trong nhà có mái che là gì?", opts: ["Cây dễ bị sâu bệnh phá hại", "Không thể trồng được rau quả trái vụ", "Đòi hỏi đầu tư lớn và kĩ thuật cao", "Năng suất thấp hơn ngoài tự nhiên"], ans: 2, exp: "Trồng trong nhà có mái che giúp giảm sâu bệnh, năng suất cao, trồng được trái vụ nhưng cần vốn đầu tư lớn và kĩ thuật cao." },
+      { id: 4, lesson: 1, q: "Đặc điểm nào sau đây thuộc về trồng trọt công nghệ cao?", opts: ["Chỉ sử dụng giống cây truyền thống dài ngày", "Đất trồng dần được thay bằng giá thể hoặc dung dịch dinh dưỡng", "Hoàn toàn làm thủ công bằng sức người", "Không cần người lao động có trình độ cao"], ans: 1, exp: "Trồng trọt công nghệ cao sử dụng giá thể/dung dịch dinh dưỡng, giống mới ngắn ngày, thiết bị tự động và nhân lực trình độ cao." },
+      { id: 5, lesson: 1, q: "Người làm nhiệm vụ bảo tồn giống hiện có và nghiên cứu chọn tạo giống cây trồng mới là:", opts: ["Kĩ sư trồng trọt", "Kĩ sư bảo vệ thực vật", "Kĩ sư chọn giống cây trồng", "Kĩ sư lâm nghiệp"], ans: 2, exp: "Kĩ sư chọn giống cây trồng chuyên bảo tồn, phát triển giống hiện có và chọn tạo giống cây trồng mới." },
+
+      // Bài 2
+      { id: 6, lesson: 2, q: "Thành phần nào của đất trồng có tác dụng hòa tan các chất dinh dưỡng giúp cây dễ hấp thụ?", opts: ["Phần rắn", "Phần lỏng", "Phần khí", "Chất hữu cơ"], ans: 1, exp: "Phần lỏng (nước trong đất) có tác dụng cung cấp nước và hòa tan các chất dinh dưỡng giúp cây dễ hấp thụ." },
+      { id: 7, lesson: 2, q: "Công đoạn đầu tiên trong quy trình trồng trọt là gì?", opts: ["Gieo hạt", "Làm đất trồng cây", "Bón phân thúc", "Tưới nước"], ans: 1, exp: "Làm đất trồng cây là công đoạn đầu tiên trong quy trình trồng trọt." },
+      { id: 8, lesson: 2, q: "Công việc cày đất làm xáo trộn lớp đất mặt ở độ sâu khoảng bao nhiêu?", opts: ["5 – 10 cm", "10 – 15 cm", "20 – 30 cm", "40 – 50 cm"], ans: 2, exp: "Cày đất làm xáo trộn lớp đất mặt ở độ sâu khoảng 20 – 30 cm giúp tăng bề dày lớp đất trồng, chôn vùi cỏ dại." },
+      { id: 9, lesson: 2, q: "Công việc làm đất nào có tác dụng làm nhỏ đất, thu gom cỏ dại, trộn đều phân bón và san phẳng mặt ruộng?", opts: ["Cày đất", "Bừa, đập đất", "Lên luống", "Vun gốc"], ans: 1, exp: "Bừa, đập đất giúp làm nhỏ đất, thu gom cỏ dại, trộn đều phân bón và san phẳng mặt ruộng." },
+      { id: 10, lesson: 2, q: "Loại phân bón nào thường được sử dụng để bón phân lót?", opts: ["Phân đạm và phân kali", "Phân hữu cơ hoặc phân lân", "Phân bón lá", "Nước vôi trong"], ans: 1, exp: "Bón phân lót (trước khi gieo trồng) thường sử dụng phân hữu cơ hoặc phân lân." },
+
+      // Bài 3
+      { id: 11, lesson: 3, q: "Khi gieo các loại hạt giống to, cần vùi hạt xuống đất với độ sâu như thế nào?", opts: ["Bằng đường kính hạt", "Từ 2 đến 3 lần đường kính hạt", "Từ 5 đến 6 lần đường kính hạt", "Sâu tối thiểu 20 cm"], ans: 1, exp: "Hạt to nên vùi sâu từ 2 đến 3 lần đường kính của hạt, sau đó lấp đất lại và không nén quá chặt." },
+      { id: 12, lesson: 3, q: "Ở nước ta, vụ đông xuân kéo dài trong khoảng thời gian nào?", opts: ["Từ tháng 4 đến tháng 7", "Từ tháng 7 đến tháng 11", "Từ tháng 11 đến tháng 4 năm sau", "Từ tháng 10 đến tháng 12"], ans: 2, exp: "Vụ đông xuân từ tháng 11 đến tháng 4 năm sau; Hè thu T4–T7; Vụ mùa T7–T11; Vụ đông (miền Bắc) T10–T12." },
+      { id: 13, lesson: 3, q: "Trước khi bón phân thúc cho cây trồng cần làm gì, và sau khi bón cần làm gì?", opts: ["Tưới ngập nước trước, để nguyên sau khi bón", "Làm sạch cỏ dại trước, vun xới vùi phân vào đất sau khi bón", "Tỉa hết lá trước, không cần vun xới sau khi bón", "Phun thuốc trừ sâu trước, tưới nước sau"], ans: 1, exp: "Trước khi bón phân thúc cần làm sạch cỏ dại (tránh cỏ tranh dinh dưỡng), sau khi bón cần vun xới vùi phân vào đất." },
+      { id: 14, lesson: 3, q: "Đâu là nguyên tắc hàng đầu trong phòng trừ sâu, bệnh hại cây trồng?", opts: ["Chỉ dùng thuốc hóa học khi sâu bệnh bùng phát", "Phòng là chính", "Chờ thu hoạch xong mới xử lí", "Bắt sâu bằng tay hoàn toàn"], ans: 1, exp: "3 nguyên tắc phòng trừ: Phòng là chính; Trừ sớm, kịp thời, nhanh chóng, triệt để; Sử dụng tổng hợp các biện pháp." },
+      { id: 15, lesson: 3, q: "Sử dụng ong mắt đỏ, bọ rùa, chim, ếch để tiêu diệt sâu hại là biện pháp phòng trừ nào?", opts: ["Biện pháp canh tác", "Biện pháp thủ công", "Biện pháp hóa học", "Biện pháp sinh học"], ans: 3, exp: "Biện pháp sinh học dùng các sinh vật có ích (nấm, ong mắt đỏ, bọ rùa, chim, ếch...) và chế phẩm sinh học, không gây ô nhiễm môi trường." },
+
+      // Bài 4
+      { id: 16, lesson: 4, q: "Thu hoạch sản phẩm trồng trọt là bước thứ mấy trong quy trình trồng trọt?", opts: ["Bước đầu tiên", "Bước thứ hai", "Bước giữa", "Bước cuối cùng"], ans: 3, exp: "Thu hoạch sản phẩm là bước cuối cùng trong quy trình trồng trọt." },
+      { id: 17, lesson: 4, q: "Các loại cây trồng như su hào, sắn (khoai mì), lạc (đậu phộng) thường được thu hoạch bằng phương pháp nào?", opts: ["Hái", "Nhổ", "Đào", "Cắt"], ans: 1, exp: "Su hào, sắn, lạc thường thu hoạch bằng phương pháp Nhổ." },
+      { id: 18, lesson: 4, q: "Khoai tây và khoai lang thường được thu hoạch bằng phương pháp nào?", opts: ["Hái", "Nhổ", "Đào", "Cắt"], ans: 2, exp: "Khoai tây, khoai lang có củ nằm sâu trong đất nên thường thu hoạch bằng phương pháp Đào." },
+      { id: 19, lesson: 4, q: "Lúa, hoa và bắp cải thường được thu hoạch bằng phương pháp nào?", opts: ["Cắt", "Đào", "Nhổ", "Hái"], ans: 0, exp: "Lúa, hoa, bắp cải thường được thu hoạch bằng phương pháp Cắt." },
+      { id: 20, lesson: 4, q: "Phương pháp nào sau đây KHÔNG phải là phương pháp bảo quản sản phẩm trồng trọt được nêu trong SGK?", opts: ["Bảo quản thường trong kho", "Bảo quản lạnh", "Bảo quản bằng hút chân không", "Bảo quản bằng cách phơi ngoài trời mưa"], ans: 3, exp: "4 phương pháp bảo quản phổ biến là: bảo quản thường trong kho, bảo quản lạnh, bảo quản kín và bảo quản hút chân không." },
+
+      // Bài 5
+      { id: 21, lesson: 5, q: "Cây con được tạo ra bằng phương pháp nhân giống vô tính có đặc điểm gì?", opts: ["Hoàn toàn khác cây mẹ", "Mang các đặc điểm giống với cây mẹ", "Chỉ trồng được ở vùng lạnh", "Không có khả năng ra hoa kết quả"], ans: 1, exp: "Nhân giống vô tính tạo cây từ bộ phận sinh dưỡng (lá, thân, rễ) nên cây con mang đặc điểm giống cây mẹ." },
+      { id: 22, lesson: 5, q: "Phương pháp nhân giống hiện đại được thực hiện trong phòng thí nghiệm, tạo nhanh lượng lớn cây giống đồng đều, sạch bệnh là:", opts: ["Giâm cành", "Chiết cành", "Ghép", "Nuôi cấy mô tế bào"], ans: 3, exp: "Nuôi cấy mô tế bào thực hiện trong điều kiện nghiêm ngặt ở phòng thí nghiệm, tạo lượng lớn cây đồng đều, sạch bệnh." },
+      { id: 23, lesson: 5, q: "Trong thực hành giâm cành, nên chọn loại cành nào để làm cành giâm?", opts: ["Cành non mới nhú", "Cành bánh tẻ khỏe mạnh, không sâu bệnh", "Cành già khô héo", "Cành đang bị sâu bệnh"], ans: 1, exp: "Bước 1 giâm cành: Chọn cành bánh tẻ (không quá non hay quá già), khỏe mạnh, không sâu bệnh." },
+      { id: 24, lesson: 5, q: "Ở bước 2 giâm cành, đoạn cành giâm được cắt vát dài khoảng bao nhiêu và có mấy lá?", opts: ["Dài 5 cm, tuốt sạch hết lá", "Dài 10 – 15 cm, có 2 – 4 lá, cắt bớt phiến lá", "Dài 30 – 40 cm, giữ nguyên toàn bộ lá", "Dài 50 cm, không cần cắt vát"], ans: 1, exp: "Cắt vát cành giâm dài 10 – 15 cm, có từ 2 đến 4 lá và cắt bớt phiến lá để hạn chế thoát hơi nước." },
+      { id: 25, lesson: 5, q: "Dấu hiệu nào cho biết cành giâm đã đủ điều kiện chuyển ra vườn ươm (sau 10 – 15 ngày)?", opts: ["Cành giâm rụng hết lá", "Cành giâm ra rễ nhiều, rễ dài và chuyển từ màu trắng sang màu vàng", "Cành giâm bắt đầu ra hoa", "Đất trong khay khô cứng"], ans: 1, exp: "Sau 10 – 15 ngày, thấy cành giâm ra rễ nhiều, rễ dài và chuyển từ màu trắng sang màu vàng thì chuyển ra vườn ươm." },
+
+      // Bài 6
+      { id: 26, lesson: 6, q: "Khi sử dụng thùng xốp để trồng rau an toàn, cần đục lỗ thoát nước ở vị trí nào?", opts: ["Trên nắp thùng xốp", "Ở bên thành (sát mặt trong của đáy thùng)", "Ở giữa miệng thùng", "Không cần đục lỗ thoát nước"], ans: 1, exp: "Thùng xốp cần đục các lỗ ở bên thành (sát mặt trong của đáy thùng) để thoát nước, tránh ngập úng." },
+      { id: 27, lesson: 6, q: "Thành phần chính của đất trồng rau hữu cơ thường là gì?", opts: ["Cát biển và sỏi", "Xơ dừa và vỏ trấu", "Đất sét nung", "Đá vôi nghiền"], ans: 1, exp: "Đất trồng rau hữu cơ có thành phần chính là xơ dừa, vỏ trấu." },
+      { id: 28, lesson: 6, q: "Trong bước 1 trồng rau trong thùng xốp, cho đất vào cách miệng thùng khoảng bao nhiêu?", opts: ["1 – 2 cm", "5 – 7 cm", "15 – 20 cm", "Đổ đầy tràn miệng thùng"], ans: 1, exp: "Cho đất trồng vào chậu hoặc thùng xốp cách miệng khoảng 5 – 7 cm." },
+      { id: 29, lesson: 6, q: "Loại phân bón nào được khuyến nghị sử dụng tốt nhất trong dự án trồng rau an toàn?", opts: ["Phân hóa học liều cao", "Phân vi sinh", "Phân tươi chưa ủ", "Thuốc kích thích tăng trưởng"], ans: 1, exp: "Nên sử dụng phân bón phù hợp với từng loại rau, tốt nhất là các loại phân vi sinh." },
+      { id: 30, lesson: 6, q: "Thời điểm thích hợp nhất để tưới nước hằng ngày cho rau an toàn là khi nào?", opts: ["Giữa trưa nắng gắt", "Sáng sớm hoặc chiều mát", "Nửa đêm", "Chỉ tưới khi trời mưa"], ans: 1, exp: "Tưới nước hằng ngày cho rau vào sáng sớm hoặc chiều mát để cây hấp thụ tốt và không bị sốc nhiệt." },
+
+      // Bài 7
+      { id: 31, lesson: 7, q: "Trong hệ sinh thái rừng, thành phần nào là thành phần chính?", opts: ["Động vật rừng", "Vi sinh vật rừng", "Hệ thực vật rừng", "Đất rừng"], ans: 2, exp: "Rừng là hệ sinh thái gồm thực vật, động vật, vi sinh vật, đất rừng... trong đó hệ thực vật là thành phần chính." },
+      { id: 32, lesson: 7, q: "Rừng ngập mặn ở Giao Thủy (Ninh Bình) và rừng chắn cát ven biển thuộc loại rừng nào?", opts: ["Rừng phòng hộ", "Rừng sản xuất", "Rừng đặc dụng", "Rừng công nghiệp"], ans: 0, exp: "Rừng ngập mặn chắn sóng lấn biển và rừng chắn cát bay ven biển đều thuộc nhóm Rừng phòng hộ." },
+      { id: 33, lesson: 7, q: "Rừng bạch đàn và rừng keo được trồng chủ yếu để lấy gỗ thuộc loại rừng nào?", opts: ["Rừng phòng hộ", "Rừng đặc dụng", "Rừng sản xuất", "Rừng văn hóa - lịch sử"], ans: 2, exp: "Rừng sản xuất được sử dụng chủ yếu để sản xuất, kinh doanh gỗ và lâm sản ngoài gỗ (bạch đàn, keo...)." },
+      { id: 34, lesson: 7, q: "Vườn Quốc gia U Minh Thượng và Khu bảo tồn thiên nhiên Mường La thuộc loại rừng nào?", opts: ["Rừng phòng hộ", "Rừng sản xuất", "Rừng đặc dụng", "Rừng chắn cát"], ans: 2, exp: "Rừng đặc dụng gồm 3 dạng chủ yếu: Vườn Quốc gia, Khu bảo tồn thiên nhiên và Rừng văn hóa – lịch sử." },
+      { id: 35, lesson: 7, q: "Nhận định nào sau đây KHÔNG đúng về vai trò của rừng?", opts: ["Điều hòa khí hậu, bảo vệ nguồn nước, chống xói mòn", "Là nơi bảo tồn thiên nhiên, nguồn gene sinh vật", "Cung cấp gỗ và phục vụ du lịch, nghiên cứu", "Cung cấp toàn bộ lương thực chính như lúa gạo cho con người"], ans: 3, exp: "Rừng không phải là nơi cung cấp lương thực chính như lúa gạo (đó là vai trò của trồng trọt nông nghiệp)." },
+
+      // Bài 8
+      { id: 36, lesson: 8, q: "Thời vụ trồng rừng chính ở các tỉnh miền Bắc nước ta là khi nào?", opts: ["Mùa hè và mùa đông", "Mùa xuân và mùa thu", "Chỉ vào mùa đông", "Mùa khô"], ans: 1, exp: "Miền Bắc trồng rừng chính vào mùa xuân và mùa thu; miền Trung và miền Nam thường trồng vào mùa mưa." },
+      { id: 37, lesson: 8, q: "Trong quy trình trồng rừng bằng cây con có bầu, bước 2 (rạch bỏ vỏ bầu) có ý nghĩa gì?", opts: ["Làm đẹp cho cây", "Giúp rễ cây dễ dàng phát triển đâm ra ngoài đất", "Giảm trọng lượng cây", "Để cây không bị ngập nước"], ans: 1, exp: "Rạch bỏ vỏ bầu nylon giúp bộ rễ không bị bó chặt, dễ dàng phát triển ra đất xung quanh để hút nước và dinh dưỡng." },
+      { id: 38, lesson: 8, q: "Trồng rừng bằng cây con rễ trần phù hợp với nhóm cây nào sau đây?", opts: ["Cây có rễ yếu, khó phục hồi", "Các loài cây có bộ rễ phát triển, phục hồi nhanh như tràm, đước, tre", "Chỉ dùng cho cây ăn quả", "Chỉ dùng cho hoa cảnh"], ans: 1, exp: "Trồng bằng cây con rễ trần tiết kiệm chi phí nhưng chỉ phù hợp với cây có bộ rễ phát triển, phục hồi nhanh (tràm, đước, tre...)." },
+      { id: 39, lesson: 8, q: "Cây rừng sau khi trồng cần được chăm sóc định kì bao nhiêu lần mỗi năm?", opts: ["1 – 2 lần/năm", "10 – 12 lần/năm", "Mỗi tuần 1 lần", "Không cần chăm sóc"], ans: 0, exp: "Cây rừng sau khi trồng cần được chăm sóc định kì khoảng 1 – 2 lần mỗi năm." },
+      { id: 40, lesson: 8, q: "Hành động nào sau đây KHÔNG NÊN làm để bảo vệ rừng và môi trường sinh thái?", opts: ["Phòng chống cháy rừng và tuần tra bảo vệ rừng", "Trồng rừng đầu nguồn và gieo trồng bổ sung", "Chăn thả đại gia súc (trâu, bò) trong rừng càng nhiều càng tốt", "Tuyên truyền bảo vệ rừng"], ans: 2, exp: "Chăn thả đại gia súc quá nhiều trong rừng sẽ giẫm đạp, phá hoại cây con và làm suy thoái đất rừng." }
+    ];
+
+    /* ============================================================
+       4. DATA: 16 TRUE / FALSE STATEMENTS
+       ============================================================ */
+    const TRUE_FALSE_ITEMS = [
+      { id: 1, lesson: 1, text: "Trồng trọt ngoài tự nhiên giúp cây trồng hoàn toàn không bị tác động bởi sâu, bệnh hại và thời tiết bất lợi.", ans: false, exp: "Sai. Trồng trọt ngoài tự nhiên có nhược điểm là cây dễ bị tác động bởi sâu bệnh hại và thời tiết bất lợi (giá rét, hạn hán, bão lụt)." },
+      { id: 2, lesson: 1, text: "Trồng trọt kết hợp thường áp dụng cho rau, chè, lúa vụ đông ở miền Bắc: gieo hạt/cây con trong nhà có mái che, sau đó trồng ngoài tự nhiên.", ans: true, exp: "Đúng. Đây là cách giúp cây con tránh giá rét ban đầu và sinh trưởng tốt ngoài tự nhiên ở giai đoạn sau." },
+      { id: 3, lesson: 2, text: "Phần khí trong đất trồng có tác dụng cung cấp khí oxygen cho cây và làm cho đất tơi, xốp.", ans: true, exp: "Đúng. Phần khí cung cấp oxygen giúp rễ cây hô hấp tốt hơn và làm đất tơi xốp." },
+      { id: 4, lesson: 2, text: "Bón phân lót là bón phân vào đất sau khi cây đã ra hoa, kết quả.", ans: false, exp: "Sai. Bón phân lót được thực hiện TRƯỚC khi gieo trồng để chuẩn bị sẵn thức ăn cho cây." },
+      { id: 5, lesson: 3, text: "Sau khi vùi lấp hạt giống to xuống đất, cần nén đất thật chặt để hạt không bị trôi.", ans: false, exp: "Sai. SGK quy định: Không nén đất quá chặt sau khi vùi lấp hạt vì sẽ làm hạt khó nảy mầm và thiếu không khí." },
+      { id: 6, lesson: 3, text: "Khi phun, rắc thuốc hóa học trừ sâu bệnh, tuyệt đối không phun ngược chiều gió hoặc lúc trời mưa.", ans: true, exp: "Đúng. Phun ngược gió gây độc cho người phun, còn trời mưa làm trôi thuốc giảm hiệu quả và gây ô nhiễm nguồn nước." },
+      { id: 7, lesson: 3, text: "Kiểm dịch thực vật là kiểm tra, xử lí nông lâm sản khi xuất nhập khẩu hoặc vận chuyển giữa các vùng để ngăn sâu bệnh lây lan.", ans: true, exp: "Đúng. Đây là khái niệm chính xác về kiểm dịch thực vật." },
+      { id: 8, lesson: 4, text: "Khoai tây và khoai lang thường được thu hoạch bằng phương pháp Hái.", ans: false, exp: "Sai. Khoai tây và khoai lang thu hoạch bằng phương pháp Đào." },
+      { id: 9, lesson: 5, text: "Chiết cành là cắt rời một đoạn cành bánh tẻ khỏi cây mẹ rồi cắm ngay xuống cát ẩm.", ans: false, exp: "Sai. Đó là mô tả của Giâm cành. Chiết cành là tách vỏ, bó đất ngay trên cây mẹ, đợi ra rễ mới cắt đem trồng." },
+      { id: 10, lesson: 5, text: "Trong giâm cành, cắt bớt phiến lá của cành giâm giúp giảm sự thoát hơi nước cho cành.", ans: true, exp: "Đúng. Cành giâm chưa có rễ hút nước nên cần cắt bớt phiến lá để tránh cành bị héo." },
+      { id: 11, lesson: 6, text: "Khi trồng rau an toàn trong thùng xốp, nên đổ đất đầy sát miệng thùng để có nhiều đất nhất.", ans: false, exp: "Sai. Chỉ cho đất vào cách miệng thùng khoảng 5 – 7 cm để khi tưới nước không bị tràn đất ra ngoài." },
+      { id: 12, lesson: 7, text: "Rừng phòng hộ chỉ có một loại duy nhất là rừng phòng hộ đầu nguồn.", ans: false, exp: "Sai. Rừng phòng hộ có 4 loại: đầu nguồn; chắn gió chắn cát bay; chắn sóng lấn biển; bảo vệ môi trường." },
+      { id: 13, lesson: 7, text: "Rừng đặc dụng có 3 dạng chủ yếu là: Vườn Quốc gia, Khu bảo tồn thiên nhiên và Rừng văn hóa – lịch sử.", ans: true, exp: "Đúng. Ví dụ như VQG U Minh Thượng, Khu bảo tồn thiên nhiên Mường La." },
+      { id: 14, lesson: 8, text: "Ở các tỉnh miền Trung và miền Nam, thời vụ trồng rừng chính là vào mùa mưa.", ans: true, exp: "Đúng. Mùa mưa đảm bảo độ ẩm và nước tưới giúp cây rừng có tỉ lệ sống cao." },
+      { id: 15, lesson: 8, text: "Khai thác gỗ xuất khẩu càng nhiều càng tốt là một biện pháp bảo vệ rừng hiệu quả.", ans: false, exp: "Sai. Khai thác gỗ bừa bãi làm suy giảm diện tích rừng nghiêm trọng và phá hủy môi trường sinh thái." },
+      { id: 16, lesson: 8, text: "Phát quang và làm sạch cỏ dại khi chăm sóc rừng giúp tránh sự cạnh tranh với cây rừng về ánh sáng và thức ăn.", ans: true, exp: "Đúng. Đây là mục đích quan trọng của việc phát quang, làm cỏ trong chăm sóc rừng." }
+    ];
+
+    /* ============================================================
+       5. DATA: 3 PROCESS ORDERING GAMES
+       ============================================================ */
+    const PROCESS_GAMES = [
+      {
+        title: "Quy trình 5 bước Giâm cành (Bài 5)",
+        steps: [
+          "Chọn cành giâm: Chọn cành bánh tẻ (không quá non/già), khỏe mạnh, không sâu bệnh.",
+          "Cắt cành giâm: Cắt vát thành đoạn 10 – 15 cm, có 2 – 4 lá, cắt bớt phiến lá.",
+          "Xử lí cành giâm: Nhúng gốc sâu 1 – 2 cm vào dung dịch thuốc kích rễ 5 – 10 giây.",
+          "Cắm cành giâm: Cắm hơi chếch vào khay/luống đất ẩm sâu 3 – 5 cm, khoảng cách 5×5 hoặc 10×10 cm.",
+          "Chăm sóc cành giâm: Tưới giữ ẩm; sau 10 – 15 ngày rễ chuyển trắng sang vàng thì đưa ra vườn ươm."
+        ]
+      },
+      {
+        title: "Quy trình 6 bước Trồng rừng bằng cây con có bầu (Bài 8)",
+        steps: [
+          "Tạo lỗ trong hố đất có chiều sâu lớn hơn chiều cao của bầu.",
+          "Rạch bỏ vỏ bầu.",
+          "Đặt bầu vào lỗ trong hố.",
+          "Lấp và nén đất lần 1.",
+          "Lấp và nén đất lần 2.",
+          "Vun gốc."
+        ]
+      },
+      {
+        title: "Quy trình 5 bước Trồng rừng bằng cây con rễ trần (Bài 8)",
+        steps: [
+          "Đào hố trồng cây.",
+          "Đặt cây vào hố.",
+          "Lấp đất kín gốc cây.",
+          "Nén đất.",
+          "Vun gốc."
+        ]
+      }
+    ];
+
+    /* ============================================================
+       6. STATE & LOCALSTORAGE
+       ============================================================ */
+    const STORAGE_KEY = 'cn7_review_state_v1';
+    let appState = {
+      theme: 'light',
+      masteredFlashcards: [], // array of flashcard IDs
+      quizCorrect: 0,
+      quizTotal: 0,
+      examHistory: [] // { date, score, correct, total }
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = { ...appState, ...parsed };
+        }
+      } catch (e) {
+        console.error('Lỗi đọc localStorage:', e);
+      }
+      applyTheme();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.error('Lỗi lưu localStorage:', e);
+      }
+      updateDashboardStats();
+    }
+
+    /* ============================================================
+       7. THEME & NAVIGATION
+       ============================================================ */
+    function applyTheme() {
+      const html = document.documentElement;
+      const icon = document.getElementById('theme-icon');
+      if (appState.theme === 'dark') {
+        html.classList.add('dark');
+        icon.textContent = '☀️';
+      } else {
+        html.classList.remove('dark');
+        icon.textContent = '🌙';
+      }
+    }
+
+    function toggleTheme() {
+      appState.theme = appState.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      saveState();
+    }
+
+    let currentView = 'dashboard';
+    function switchView(viewName) {
+      currentView = viewName;
+      document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
+      const target = document.getElementById('view-' + viewName);
+      if (target) target.classList.remove('hidden');
+
+      // Update Desktop & Mobile Nav active styles
+      document.querySelectorAll('.nav-btn, .nav-btn-mobile').forEach(btn => {
+        const isActive = btn.dataset.nav === viewName;
+        if (isActive) {
+          btn.classList.add('bg-emerald-600', 'text-white', 'shadow-sm');
+          btn.classList.remove('text-slate-600', 'dark:text-slate-300', 'hover:bg-emerald-100/70', 'dark:hover:bg-slate-700');
+        } else {
+          btn.classList.remove('bg-emerald-600', 'text-white', 'shadow-sm');
+          btn.classList.add('text-slate-600', 'dark:text-slate-300', 'hover:bg-emerald-100/70', 'dark:hover:bg-slate-700');
+        }
+      });
+
+      if (viewName === 'dashboard') updateDashboardStats();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ============================================================
+       8. CUSTOM MODAL & TOAST
+       ============================================================ */
+    let modalConfirmCallback = null;
+    function openModal(title, body, onConfirm) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').textContent = body;
+      modalConfirmCallback = onConfirm;
+      const modal = document.getElementById('custom-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('custom-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      modalConfirmCallback = null;
+    }
+
+    document.getElementById('modal-confirm-btn').addEventListener('click', () => {
+      if (modalConfirmCallback) modalConfirmCallback();
+      closeModal();
+    });
+
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colors = type === 'success'
+        ? 'bg-emerald-600 text-white'
+        : type === 'warning' ? 'bg-amber-500 text-white' : 'bg-rose-600 text-white';
+      el.className = `px-4 py-3 rounded-2xl shadow-lg text-sm font-bold ${colors} transition-all duration-300 transform translate-y-2 opacity-0`;
+      el.textContent = msg;
+      container.appendChild(el);
+      requestAnimationFrame(() => {
+        el.classList.remove('translate-y-2', 'opacity-0');
+      });
+      setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => el.remove(), 300);
+      }, 2600);
+    }
+
+    function openResetModal() {
+      openModal(
+        'Đặt lại toàn bộ tiến độ?',
+        'Tất cả thẻ Flashcard đã thuộc, số câu luyện tập đúng và lịch sử điểm thi thử sẽ bị xóa về 0. Bạn có chắc chắn muốn tiếp tục?',
+        () => {
+          appState.masteredFlashcards = [];
+          appState.quizCorrect = 0;
+          appState.quizTotal = 0;
+          appState.examHistory = [];
+          saveState();
+          applyFlashcardFilter();
+          showToast('Đã đặt lại toàn bộ tiến độ ôn tập!', 'warning');
+        }
+      );
+    }
+
+    /* ============================================================
+       9. DASHBOARD RENDERING
+       ============================================================ */
+    function updateDashboardStats() {
+      const masteredCount = appState.masteredFlashcards.length;
+      const fcPct = (masteredCount / FLASHCARDS.length) * 100;
+      const examCount = appState.examHistory.length;
+      const avgScore = examCount > 0
+        ? (appState.examHistory.reduce((s, x) => s + x.score, 0) / examCount)
+        : 0;
+      const overall = Math.round(fcPct * 0.6 + (examCount > 0 ? (avgScore * 10) * 0.4 : 0));
+
+      document.getElementById('stat-overall').textContent = overall + '%';
+      document.getElementById('stat-overall-bar').style.width = overall + '%';
+      document.getElementById('stat-flashcards').textContent = `${masteredCount} / ${FLASHCARDS.length}`;
+      document.getElementById('stat-exam-avg').textContent = examCount > 0 ? avgScore.toFixed(1) : '--';
+      document.getElementById('stat-exam-count').textContent = examCount > 0 ? `Đã hoàn thành ${examCount} đề thi` : 'Chưa có bài thi nào';
+      document.getElementById('stat-quiz-correct').textContent = appState.quizCorrect;
+      document.getElementById('stat-quiz-total').textContent = `Trên tổng số ${appState.quizTotal} lượt trả lời`;
+
+      // Render lesson cards
+      const ch1El = document.getElementById('dashboard-ch1-list');
+      const ch2El = document.getElementById('dashboard-ch2-list');
+      ch1El.innerHTML = '';
+      ch2El.innerHTML = '';
+
+      LESSONS.forEach(l => {
+        const lessonFcIds = FLASHCARDS.filter(f => f.lesson === l.id).map(f => f.id);
+        const lessonMastered = lessonFcIds.filter(id => appState.masteredFlashcards.includes(id)).length;
+        const card = `
+          <div onclick="openTheoryLesson(${l.id})" class="group cursor-pointer p-4 rounded-2xl bg-emerald-50/50 hover:bg-emerald-100/70 dark:bg-slate-800/60 dark:hover:bg-slate-800 border border-emerald-100 dark:border-slate-700 transition-all flex items-start gap-3">
+            <div class="w-10 h-10 rounded-xl bg-white dark:bg-slate-900 flex items-center justify-center text-xl shadow-sm shrink-0">${l.icon}</div>
+            <div class="flex-1 min-w-0">
+              <div class="font-bold text-sm text-slate-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-400 truncate">${l.title}</div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 mt-0.5">${l.short}</p>
+              <div class="mt-2 flex items-center gap-2">
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-400 border border-emerald-200/60 dark:border-slate-700">
+                  🗂️ ${lessonMastered}/5 thẻ
+                </span>
+              </div>
+            </div>
+          </div>
+        `;
+        if (l.chapter === 1) ch1El.innerHTML += card;
+        else ch2El.innerHTML += card;
+      });
+
+      // Exam history
+      const histEl = document.getElementById('dashboard-exam-history');
+      if (examCount === 0) {
+        histEl.innerHTML = '<p class="text-xs text-slate-400">Chưa có lịch sử thi thử. Hãy thử sức ngay!</p>';
+      } else {
+        histEl.innerHTML = appState.examHistory.slice(-4).reverse().map(h => `
+          <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-700">
+            <span>${h.date} (${h.correct}/${h.total} câu)</span>
+            <span class="font-extrabold ${h.score >= 8 ? 'text-emerald-600 dark:text-emerald-400' : h.score >= 5 ? 'text-amber-600' : 'text-rose-600'}">${h.score.toFixed(1)} đ</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    /* ============================================================
+       10. THEORY (SỔ TAY)
+       ============================================================ */
+    let currentTheoryLesson = 1;
+    function renderTheoryTabs() {
+      const container = document.getElementById('theory-lesson-tabs');
+      container.innerHTML = LESSONS.map(l => `
+        <button onclick="selectTheoryLesson(${l.id})"
+          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-all ${
+            l.id === currentTheoryLesson
+              ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
+              : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-emerald-200 dark:border-slate-700 hover:bg-emerald-50 dark:hover:bg-slate-800'
+          }">
+          ${l.icon} Bài ${l.id}
+        </button>
+      `).join('');
+    }
+
+    function selectTheoryLesson(id) {
+      currentTheoryLesson = id;
+      renderTheoryTabs();
+      const lesson = LESSONS.find(l => l.id === id);
+      document.getElementById('theory-content').innerHTML = `
+        <div class="flex items-center gap-3 pb-4 border-b border-emerald-100 dark:border-slate-800">
+          <span class="text-3xl">${lesson.icon}</span>
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+              ${lesson.chapter === 1 ? 'Chương I: Trồng trọt' : 'Chương II: Lâm nghiệp'}
+            </span>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">${lesson.title}</h3>
+          </div>
+        </div>
+        ${lesson.html}
+      `;
+    }
+
+    function openTheoryLesson(id) {
+      switchView('theory');
+      selectTheoryLesson(id);
+    }
+
+    function jumpToFlashcardsFromTheory() {
+      document.getElementById('fc-filter-lesson').value = String(currentTheoryLesson);
+      document.getElementById('fc-filter-unmastered').checked = false;
+      applyFlashcardFilter();
+      switchView('flashcards');
+    }
+
+    function jumpToQuizFromTheory() {
+      document.getElementById('mcq-filter').value = String(currentTheoryLesson);
+      initMcqPractice();
+      switchView('practice');
+      switchPracticeTab('mcq');
+    }
+
+    /* ============================================================
+       11. FLASHCARDS 3D
+       ============================================================ */
+    let filteredFlashcards = [...FLASHCARDS];
+    let fcIndex = 0;
+    let fcFlipped = false;
+
+    function applyFlashcardFilter() {
+      const lessonVal = document.getElementById('fc-filter-lesson').value;
+      const onlyUnmastered = document.getElementById('fc-filter-unmastered').checked;
+
+      filteredFlashcards = FLASHCARDS.filter(card => {
+        const matchLesson = lessonVal === 'all' || card.lesson === Number(lessonVal);
+        const matchMaster = !onlyUnmastered || !appState.masteredFlashcards.includes(card.id);
+        return matchLesson && matchMaster;
+      });
+
+      fcIndex = 0;
+      fcFlipped = false;
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      const stage = document.getElementById('fc-stage');
+      const empty = document.getElementById('fc-empty');
+
+      if (filteredFlashcards.length === 0) {
+        stage.classList.add('hidden');
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      stage.classList.remove('hidden');
+      empty.classList.add('hidden');
+
+      const card = filteredFlashcards[fcIndex];
+      const isMastered = appState.masteredFlashcards.includes(card.id);
+
+      document.getElementById('fc-counter').textContent = `Thẻ ${fcIndex + 1} / ${filteredFlashcards.length}`;
+      const badge = document.getElementById('fc-mastered-badge');
+      if (isMastered) {
+        badge.textContent = '✅ Đã thuộc';
+        badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300';
+      } else {
+        badge.textContent = '⏳ Chưa thuộc';
+        badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300';
+      }
+
+      document.getElementById('fc-front-lesson').textContent = `Bài ${card.lesson}`;
+      document.getElementById('fc-front-text').textContent = card.front;
+      document.getElementById('fc-back-text').textContent = card.back;
+
+      const inner = document.getElementById('fc-card-inner');
+      if (fcFlipped) inner.classList.add('rotate-y-180');
+      else inner.classList.remove('rotate-y-180');
+    }
+
+    function flipFlashcard() {
+      fcFlipped = !fcFlipped;
+      const inner = document.getElementById('fc-card-inner');
+      inner.classList.toggle('rotate-y-180', fcFlipped);
+    }
+
+    function nextFlashcard() {
+      if (filteredFlashcards.length === 0) return;
+      fcIndex = (fcIndex + 1) % filteredFlashcards.length;
+      fcFlipped = false;
+      renderFlashcard();
+    }
+
+    function prevFlashcard() {
+      if (filteredFlashcards.length === 0) return;
+      fcIndex = (fcIndex - 1 + filteredFlashcards.length) % filteredFlashcards.length;
+      fcFlipped = false;
+      renderFlashcard();
+    }
+
+    function markFlashcard(mastered) {
+      if (filteredFlashcards.length === 0) return;
+      const card = filteredFlashcards[fcIndex];
+      const idx = appState.masteredFlashcards.indexOf(card.id);
+      if (mastered && idx === -1) {
+        appState.masteredFlashcards.push(card.id);
+        showToast('Đã đánh dấu thuộc thẻ này! ✅');
+      } else if (!mastered && idx !== -1) {
+        appState.masteredFlashcards.splice(idx, 1);
+        showToast('Đã chuyển vào danh sách cần ôn lại 🔁', 'warning');
+      }
+      saveState();
+
+      const onlyUnmastered = document.getElementById('fc-filter-unmastered').checked;
+      if (onlyUnmastered && mastered) {
+        applyFlashcardFilter();
+      } else {
+        nextFlashcard();
+      }
+    }
+
+    // Keyboard shortcuts for Flashcards
+    document.addEventListener('keydown', (e) => {
+      if (currentView !== 'flashcards') return;
+      if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        flipFlashcard();
+      } else if (e.code === 'ArrowRight') {
+        e.preventDefault();
+        nextFlashcard();
+      } else if (e.code === 'ArrowLeft') {
+        e.preventDefault();
+        prevFlashcard();
+      }
+    });
+
+    /* ============================================================
+       12. PRACTICE (MCQ, TRUE/FALSE, PROCESS ORDERING)
+       ============================================================ */
+    function switchPracticeTab(tab) {
+      ['mcq', 'tf', 'order'].forEach(t => {
+        document.getElementById('practice-tab-' + t).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.ptab-btn').forEach(btn => {
+        const active = btn.dataset.ptab === tab;
+        if (active) {
+          btn.classList.add('bg-emerald-600', 'text-white', 'shadow-sm');
+          btn.classList.remove('text-slate-600', 'dark:text-slate-300');
+        } else {
+          btn.classList.remove('bg-emerald-600', 'text-white', 'shadow-sm');
+          btn.classList.add('text-slate-600', 'dark:text-slate-300');
+        }
+      });
+    }
+
+    // --- Tab 1: MCQ ---
+    let mcqList = [];
+    let mcqIdx = 0;
+    let mcqAnswered = {};
+    let mcqSessionScore = 0;
+
+    function shuffleArray(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function initMcqPractice() {
+      const filter = document.getElementById('mcq-filter').value;
+      let pool = QUIZ_QUESTIONS;
+      if (filter === 'ch1') pool = QUIZ_QUESTIONS.filter(q => q.lesson <= 6);
+      else if (filter === 'ch2') pool = QUIZ_QUESTIONS.filter(q => q.lesson >= 7);
+      else if (filter !== 'all') pool = QUIZ_QUESTIONS.filter(q => q.lesson === Number(filter));
+
+      mcqList = shuffleArray(pool);
+      mcqIdx = 0;
+      mcqAnswered = {};
+      mcqSessionScore = 0;
+      renderMcq();
+    }
+
+    function renderMcq() {
+      const q = mcqList[mcqIdx];
+      document.getElementById('mcq-progress').textContent = `Câu ${mcqIdx + 1} / ${mcqList.length}`;
+      document.getElementById('mcq-session-score').textContent = `Đúng: ${mcqSessionScore}`;
+      document.getElementById('mcq-lesson-tag').textContent = `Bài ${q.lesson}`;
+      document.getElementById('mcq-question').textContent = q.q;
+
+      const chosen = mcqAnswered[q.id];
+      const optsEl = document.getElementById('mcq-options');
+      const labels = ['A', 'B', 'C', 'D'];
+
+      optsEl.innerHTML = q.opts.map((opt, i) => {
+        let cls = 'bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 hover:border-emerald-400';
+        if (chosen !== undefined) {
+          if (i === q.ans) cls = 'bg-emerald-100 dark:bg-emerald-900/50 border-emerald-500 text-emerald-900 dark:text-emerald-200 font-bold';
+          else if (i === chosen) cls = 'bg-rose-100 dark:bg-rose-900/40 border-rose-500 text-rose-900 dark:text-rose-200';
+          else cls = 'bg-slate-50/50 dark:bg-slate-800/30 border-slate-200 dark:border-slate-800 opacity-60';
+        }
+        return `
+          <button onclick="answerMcq(${i})" ${chosen !== undefined ? 'disabled' : ''}
+            class="w-full text-left p-4 rounded-2xl border-2 transition-all flex items-start gap-3 ${cls}">
+            <span class="w-7 h-7 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex items-center justify-center font-extrabold text-xs shrink-0">${labels[i]}</span>
+            <span class="text-sm sm:text-base">${opt}</span>
+          </button>
+        `;
+      }).join('');
+
+      const expEl = document.getElementById('mcq-explanation');
+      if (chosen !== undefined) {
+        expEl.classList.remove('hidden');
+        expEl.innerHTML = `<strong>${chosen === q.ans ? '✅ Chính xác!' : '❌ Chưa đúng!'}</strong> ${q.exp}`;
+      } else {
+        expEl.classList.add('hidden');
+      }
+
+      document.getElementById('mcq-prev-btn').disabled = mcqIdx === 0;
+      document.getElementById('mcq-next-btn').textContent = mcqIdx === mcqList.length - 1 ? 'Hoàn thành ✓' : 'Câu tiếp theo →';
+    }
+
+    function answerMcq(optIdx) {
+      const q = mcqList[mcqIdx];
+      if (mcqAnswered[q.id] !== undefined) return;
+      mcqAnswered[q.id] = optIdx;
+      appState.quizTotal++;
+      if (optIdx === q.ans) {
+        mcqSessionScore++;
+        appState.quizCorrect++;
+      }
+      saveState();
+      renderMcq();
+    }
+
+    function prevMcq() {
+      if (mcqIdx > 0) { mcqIdx--; renderMcq(); }
+    }
+
+    function nextMcq() {
+      if (mcqIdx < mcqList.length - 1) {
+        mcqIdx++;
+        renderMcq();
+      } else {
+        showToast(`Bạn đã hoàn thành ${mcqSessionScore}/${mcqList.length} câu đúng!`);
+      }
+    }
+
+    // --- Tab 2: True / False ---
+    let tfAnswers = {};
+    function renderTrueFalse() {
+      tfAnswers = {};
+      const list = document.getElementById('tf-list');
+      list.innerHTML = TRUE_FALSE_ITEMS.map((item, idx) => `
+        <div id="tf-card-${item.id}" class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-emerald-100 dark:border-slate-800 shadow-sm flex flex-col justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">Câu ${idx + 1} • Bài ${item.lesson}</span>
+            <p class="text-sm sm:text-base font-semibold text-slate-800 dark:text-slate-100 mt-1">${item.text}</p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="answerTf(${item.id}, true)" class="tf-btn-${item.id}-true flex-1 py-2 rounded-xl border-2 border-emerald-200 dark:border-slate-700 hover:bg-emerald-50 dark:hover:bg-slate-800 font-bold text-sm transition-all">✅ Đúng</button>
+            <button onclick="answerTf(${item.id}, false)" class="tf-btn-${item.id}-false flex-1 py-2 rounded-xl border-2 border-rose-200 dark:border-slate-700 hover:bg-rose-50 dark:hover:bg-slate-800 font-bold text-sm transition-all">❌ Sai</button>
+          </div>
+          <div id="tf-exp-${item.id}" class="hidden text-xs sm:text-sm p-3 rounded-xl"></div>
+        </div>
+      `).join('');
+    }
+
+    function answerTf(id, val) {
+      if (tfAnswers[id] !== undefined) return;
+      tfAnswers[id] = val;
+      const item = TRUE_FALSE_ITEMS.find(x => x.id === id);
+      const isCorrect = val === item.ans;
+      appState.quizTotal++;
+      if (isCorrect) appState.quizCorrect++;
+      saveState();
+
+      const btnT = document.querySelector(`.tf-btn-${id}-true`);
+      const btnF = document.querySelector(`.tf-btn-${id}-false`);
+      btnT.disabled = true;
+      btnF.disabled = true;
+
+      const selectedBtn = val ? btnT : btnF;
+      selectedBtn.classList.add(isCorrect ? 'bg-emerald-600' : 'bg-rose-600', 'text-white', isCorrect ? 'border-emerald-600' : 'border-rose-600');
+
+      const expEl = document.getElementById(`tf-exp-${id}`);
+      expEl.classList.remove('hidden');
+      expEl.className = `text-xs sm:text-sm p-3 rounded-xl ${isCorrect ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-200' : 'bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-200'}`;
+      expEl.textContent = item.exp;
+    }
+
+    // --- Tab 3: Process Ordering ---
+    let currentProcessIdx = 0;
+    let currentProcessOrder = [];
+
+    function selectProcessGame(idx) {
+      currentProcessIdx = idx;
+      document.querySelectorAll('.pgame-btn').forEach(btn => {
+        const active = Number(btn.dataset.pgame) === idx;
+        if (active) {
+          btn.classList.add('bg-emerald-600', 'text-white', 'border-emerald-600');
+          btn.classList.remove('bg-white', 'dark:bg-slate-900', 'text-slate-700', 'dark:text-slate-300', 'border-emerald-200', 'dark:border-slate-700');
+        } else {
+          btn.classList.remove('bg-emerald-600', 'text-white', 'border-emerald-600');
+          btn.classList.add('bg-white', 'dark:bg-slate-900', 'text-slate-700', 'dark:text-slate-300', 'border-emerald-200', 'dark:border-slate-700');
+        }
+      });
+      document.getElementById('pgame-title').textContent = PROCESS_GAMES[idx].title;
+      shuffleCurrentProcess();
+    }
+
+    function shuffleCurrentProcess() {
+      const steps = PROCESS_GAMES[currentProcessIdx].steps.map((text, correctIdx) => ({ text, correctIdx }));
+      currentProcessOrder = shuffleArray(steps);
+      document.getElementById('pgame-feedback').classList.add('hidden');
+      renderProcessSteps();
+    }
+
+    function renderProcessSteps(checked = false) {
+      const container = document.getElementById('pgame-steps');
+      container.innerHTML = currentProcessOrder.map((item, idx) => {
+        let borderCls = 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60';
+        if (checked) {
+          borderCls = item.correctIdx === idx
+            ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40'
+            : 'border-rose-400 bg-rose-50 dark:bg-rose-950/30';
+        }
+        return `
+          <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl border-2 transition-all ${borderCls}">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">${idx + 1}</span>
+              <span class="text-sm font-semibold text-slate-800 dark:text-slate-100">${item.text}</span>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button onclick="moveProcessStep(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="w-8 h-8 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 disabled:opacity-30 hover:bg-emerald-50 font-bold">↑</button>
+              <button onclick="moveProcessStep(${idx}, 1)" ${idx === currentProcessOrder.length - 1 ? 'disabled' : ''} class="w-8 h-8 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 disabled:opacity-30 hover:bg-emerald-50 font-bold">↓</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function moveProcessStep(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= currentProcessOrder.length) return;
+      [currentProcessOrder[idx], currentProcessOrder[target]] = [currentProcessOrder[target], currentProcessOrder[idx]];
+      document.getElementById('pgame-feedback').classList.add('hidden');
+      renderProcessSteps(false);
+    }
+
+    function checkProcessOrder() {
+      const correctCount = currentProcessOrder.filter((item, idx) => item.correctIdx === idx).length;
+      const total = currentProcessOrder.length;
+      renderProcessSteps(true);
+      const fb = document.getElementById('pgame-feedback');
+      fb.classList.remove('hidden');
+      if (correctCount === total) {
+        fb.className = 'p-4 rounded-2xl text-sm font-bold bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-200';
+        fb.textContent = `🎉 Xuất sắc! Bạn đã sắp xếp chính xác hoàn toàn cả ${total} bước!`;
+      } else {
+        fb.className = 'p-4 rounded-2xl text-sm font-bold bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-200';
+        fb.textContent = `Bạn đã xếp đúng ${correctCount}/${total} vị trí. Các bước màu xanh là đúng vị trí, màu đỏ cần điều chỉnh lại!`;
+      }
+    }
+
+    function showProcessSolution() {
+      currentProcessOrder = PROCESS_GAMES[currentProcessIdx].steps.map((text, correctIdx) => ({ text, correctIdx }));
+      renderProcessSteps(true);
+      const fb = document.getElementById('pgame-feedback');
+      fb.classList.remove('hidden');
+      fb.className = 'p-4 rounded-2xl text-sm font-bold bg-sky-100 dark:bg-sky-900/40 text-sky-800 dark:text-sky-200';
+      fb.textContent = '💡 Đã hiển thị trình tự chuẩn theo SGK Công nghệ 7.';
+    }
+
+    /* ============================================================
+       13. MOCK EXAM (THI THỬ HKI - 20 CÂU / 15 PHÚT)
+       ============================================================ */
+    let examQuestions = [];
+    let examAnswers = {};
+    let examIdx = 0;
+    let examTimerId = null;
+    let examSecondsLeft = 900;
+
+    function startExam() {
+      // Pick 20 random questions from the 40-question bank
+      examQuestions = shuffleArray(QUIZ_QUESTIONS).slice(0, 20);
+      examAnswers = {};
+      examIdx = 0;
+      examSecondsLeft = 15 * 60;
+
+      document.getElementById('exam-intro').classList.add('hidden');
+      document.getElementById('exam-result').classList.add('hidden');
+      const activeEl = document.getElementById('exam-active');
+      activeEl.classList.remove('hidden');
+      activeEl.classList.add('grid');
+
+      if (examTimerId) clearInterval(examTimerId);
+      updateExamTimerUI();
+      examTimerId = setInterval(() => {
+        examSecondsLeft--;
+        updateExamTimerUI();
+        if (examSecondsLeft <= 0) {
+          clearInterval(examTimerId);
+          submitExam();
+        }
+      }, 1000);
+
+      renderExamQuestion();
+      renderExamNav();
+    }
+
+    function updateExamTimerUI() {
+      const m = String(Math.floor(examSecondsLeft / 60)).padStart(2, '0');
+      const s = String(examSecondsLeft % 60).padStart(2, '0');
+      document.getElementById('exam-timer').textContent = `⏱ ${m}:${s}`;
+    }
+
+    function renderExamQuestion() {
+      const q = examQuestions[examIdx];
+      document.getElementById('exam-q-index').textContent = `Câu ${examIdx + 1} / ${examQuestions.length}`;
+      document.getElementById('exam-q-lesson').textContent = `Kiến thức Bài ${q.lesson}`;
+      document.getElementById('exam-q-text').textContent = q.q;
+
+      const labels = ['A', 'B', 'C', 'D'];
+      const chosen = examAnswers[examIdx];
+      document.getElementById('exam-q-options').innerHTML = q.opts.map((opt, i) => `
+        <button onclick="selectExamOption(${i})"
+          class="w-full text-left p-4 rounded-2xl border-2 transition-all flex items-start gap-3 ${
+            chosen === i
+              ? 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-600 font-bold text-emerald-900 dark:text-emerald-200'
+              : 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 hover:border-emerald-300'
+          }">
+          <span class="w-7 h-7 rounded-lg ${chosen === i ? 'bg-emerald-600 text-white' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700'} flex items-center justify-center font-extrabold text-xs shrink-0">${labels[i]}</span>
+          <span class="text-sm sm:text-base">${opt}</span>
+        </button>
+      `).join('');
+    }
+
+    function selectExamOption(optIdx) {
+      examAnswers[examIdx] = optIdx;
+      renderExamQuestion();
+      renderExamNav();
+    }
+
+    function renderExamNav() {
+      const grid = document.getElementById('exam-nav-grid');
+      grid.innerHTML = examQuestions.map((_, i) => {
+        const isCurrent = i === examIdx;
+        const isDone = examAnswers[i] !== undefined;
+        let cls = 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+        if (isDone) cls = 'bg-emerald-600 text-white';
+        if (isCurrent) cls += ' ring-2 ring-offset-2 ring-emerald-500 dark:ring-offset-slate-900';
+        return `<button onclick="jumpExamQ(${i})" class="h-9 rounded-xl font-bold text-xs transition-all ${cls}">${i + 1}</button>`;
+      }).join('');
+    }
+
+    function jumpExamQ(i) { examIdx = i; renderExamQuestion(); renderExamNav(); }
+    function examPrev() { if (examIdx > 0) jumpExamQ(examIdx - 1); }
+    function examNext() { if (examIdx < examQuestions.length - 1) jumpExamQ(examIdx + 1); }
+
+    function confirmSubmitExam() {
+      const doneCount = Object.keys(examAnswers).length;
+      openModal(
+        'Nộp bài thi thử?',
+        `Bạn đã trả lời ${doneCount}/${examQuestions.length} câu hỏi. Bạn có chắc chắn muốn nộp bài và chấm điểm ngay?`,
+        () => submitExam()
+      );
+    }
+
+    function submitExam() {
+      if (examTimerId) clearInterval(examTimerId);
+
+      let correct = 0;
+      const lessonMap = {};
+      examQuestions.forEach((q, i) => {
+        if (!lessonMap[q.lesson]) lessonMap[q.lesson] = { correct: 0, total: 0 };
+        lessonMap[q.lesson].total++;
+        if (examAnswers[i] === q.ans) {
+          correct++;
+          lessonMap[q.lesson].correct++;
+        }
+      });
+
+      const score = (correct / examQuestions.length) * 10;
+      const now = new Date();
+      const dateStr = `${String(now.getDate()).padStart(2,'0')}/${String(now.getMonth()+1).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+
+      appState.examHistory.push({ date: dateStr, score, correct, total: examQuestions.length });
+      saveState();
+
+      // Switch to result screen
+      const activeEl = document.getElementById('exam-active');
+      activeEl.classList.add('hidden');
+      activeEl.classList.remove('grid');
+      document.getElementById('exam-result').classList.remove('hidden');
+
+      document.getElementById('exam-final-score').textContent = `${score.toFixed(1)} / 10`;
+      document.getElementById('exam-score-emoji').textContent = score >= 8 ? '🏆' : score >= 5 ? '👍' : '💪';
+      document.getElementById('exam-feedback-msg').textContent =
+        score >= 9 ? `Xuất sắc! Bạn đúng ${correct}/20 câu. Kiến thức Công nghệ 7 cực kì vững vàng!` :
+        score >= 7 ? `Khá tốt! Bạn đúng ${correct}/20 câu. Ôn thêm vài bài còn sai để đạt điểm 10 nhé!` :
+        score >= 5 ? `Đạt yêu cầu (${correct}/20 câu). Hãy xem lại Sổ tay lý thuyết và Flashcard các bài còn yếu.` :
+        `Cần cố gắng thêm (${correct}/20 câu). Hãy ôn kĩ Sổ tay lý thuyết từ Bài 1 đến Bài 8 nhé!`;
+
+      // Per-lesson stats
+      const statsEl = document.getElementById('exam-lesson-stats');
+      statsEl.innerHTML = Object.keys(lessonMap).sort((a,b) => a - b).map(lid => {
+        const st = lessonMap[lid];
+        const ok = st.correct === st.total;
+        return `
+          <div class="p-3.5 rounded-2xl border ${ok ? 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800' : 'bg-amber-50 dark:bg-amber-950/30 border-amber-200 dark:border-amber-800'} flex items-center justify-between">
+            <span class="font-bold text-sm">Bài ${lid}</span>
+            <span class="text-sm font-extrabold ${ok ? 'text-emerald-700 dark:text-emerald-400' : 'text-amber-700 dark:text-amber-400'}">${st.correct}/${st.total} đúng</span>
+          </div>
+        `;
+      }).join('');
+
+      // Full review
+      const labels = ['A', 'B', 'C', 'D'];
+      document.getElementById('exam-review-list').innerHTML = examQuestions.map((q, i) => {
+        const userAns = examAnswers[i];
+        const isCorrect = userAns === q.ans;
+        return `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border-l-4 ${isCorrect ? 'border-emerald-500' : 'border-rose-500'} shadow-sm space-y-2">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span class="text-slate-500">Câu ${i + 1} • Bài ${q.lesson}</span>
+              <span class="${isCorrect ? 'text-emerald-600' : 'text-rose-600'}">${isCorrect ? '✅ Đúng' : '❌ Sai'}</span>
+            </div>
+            <p class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">${q.q}</p>
+            <div class="text-sm space-y-1">
+              <p class="${isCorrect ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">
+                <strong>Bạn chọn:</strong> ${userAns !== undefined ? `${labels[userAns]}. ${q.opts[userAns]}` : 'Chưa trả lời'}
+              </p>
+              ${!isCorrect ? `<p class="text-emerald-700 dark:text-emerald-400"><strong>Đáp án đúng:</strong> ${labels[q.ans]}. ${q.opts[q.ans]}</p>` : ''}
+            </div>
+            <p class="text-xs sm:text-sm p-3 rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300"><strong>Giải thích:</strong> ${q.exp}</p>
+          </div>
+        `;
+      }).join('');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ============================================================
+       14. INITIALIZE APP
+       ============================================================ */
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      updateDashboardStats();
+      selectTheoryLesson(1);
+      applyFlashcardFilter();
+      initMcqPractice();
+      renderTrueFalse();
+      selectProcessGame(0);
+      switchPracticeTab('mcq');
+      switchView('dashboard');
+    });
+  </script>
+</body>
+</html>
